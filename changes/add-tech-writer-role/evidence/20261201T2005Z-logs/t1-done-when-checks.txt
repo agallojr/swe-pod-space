@@ -1,0 +1,56 @@
+T1 done-when rows of the test map, rerun at swe-pod 7cfb283 and agent-mesh
+ac04ff6 as checks of the T2 brief's interface contract (read from the
+contract, not from any build record), on git-archive exports. Each line:
+scenario, what was checked, result.
+
+R1.S1  agents/swe-doc.md present; front matter name: swe-doc, description
+       begins "Use only when a SWE Pod lead dispatches one doc task", tools:
+       Read, Grep, Glob, Bash, Write, Edit, model: opus; level-2 sections
+       Reads, Writes, Never, Tone, Returns, Steps (the other role files'
+       order, Tone after Never). PROCESS.md section 10 has the row
+       "| **doc** | user-facing docs (manual, installation, the guide parts of
+       a README) on change/<id> | writes code, tests or the spec; reads
+       builder reports or briefs |" verbatim.                      pass
+R3.S1  Steps 1: first find the user docs in each repo the brief names and
+       list each by path under ## Docs found, or none found in <repo>,
+       before editing any; Never: edit no doc not listed under ## Docs
+       found; Returns: ## Docs found, ## Edited, ## Created, ## Not created
+       first, in order.                                            pass
+R5.S1  swe-doc.md Reads: the approved spec, the existing user docs and the
+       code at the branch head; Never: read the builders' reports or briefs.
+       templates/records/doc-brief.md: ## Task, ## Inputs (spec path, each
+       repo and its branch head, the user-visible requirements), ##
+       Standards (area: docs entries, quoted), ## Result (report path); it
+       names no builder report or brief.                           pass
+R7.S1  doc-brief ## Standards quotes the area: docs entries; PROCESS.md
+       section 5 ("Docs", "Lead") and agents/swe-lead.md: the lead writes the
+       doc brief from doc-brief.md quoting every area: docs entry, which the
+       writer follows over its default tone; swe-doc.md Tone's last bullet:
+       a space docs standard wins where it differs.                pass
+R8.S1  agents/swe-build.md Writes: with a doc task, only the reference docs
+       that sit with the code (API docs, docstrings, --help text), user-facing
+       docs left to the writer; without one, update the docs the change
+       touches. PROCESS.md section 10 build row's Writes narrowed the same
+       way.                                                        pass
+R9.S1  PROCESS.md (whole-change review) and agents/swe-review.md (Reads and
+       Steps): in a change with a doc task the whole-change review reviews
+       the writer's docs against the spec and the tone rules, or the docs
+       standard the doc brief quotes.                              pass
+R10.S1 Every file in either repo naming swe.review (swe-pod SPEC.md;
+       agent-mesh docs/operator-manual.md, templates/agent-identity.env.
+       template) also names swe.doc; every file naming swe-review (swe-pod
+       SPEC.md, agents/swe-review.md; agent-mesh INSTALL.md) also names
+       swe-doc. swe-pod README.md lists the Doc role and seven roles;
+       agent-mesh INSTALL.md file list has swe-doc.md; the operator manual
+       says seven roles; SPEC.md has the note "(change add-tech-writer-role,
+       swe-pod-process@6)"; PROCESS.md line 3 and templates/space/pod.yaml
+       say swe-pod-process@6. agent-mesh README.md names no pod role at base
+       0b79778 or at head, so it has no swe.review to stand beside.  pass
+R10.S2 install.sh (unchanged by the change; links agents/swe-*.md) run from
+       a swe-pod 7cfb283 export with an empty config and home, and
+       --agent-mesh at an agent-mesh ac04ff6 export (no network, no bus);
+       see install-R10_S2.txt.                                     pass
+
+Rerun 2026-12-01T20:06Z at the same commit set on fresh exports: every row
+above gave the same result; install.sh again linked 7 role definitions,
+swe-doc.md among them, and --check reported ok.
