@@ -1,0 +1,15 @@
+agent-mesh ac04ff6 tests/unit/run.sh, cap 60 s; stopped at the cap
+stdout up to the stop:
+PASS test_email_monitor_staging.py
+PASS test_mesh_commit.sh
+PASS test_mesh_model.sh
+PASS test_mesh_post_scope.sh
+FAIL test_mesh_register.sh
+PASS test_mesh_scan_cadence.sh
+
+[exited with code 144]
+test_mesh_register.sh was the file running when the cap was reached (more than 60 s
+into the run); its FAIL line is from its being stopped, not from a check. The
+runner went on to test_mesh_scan_cadence.sh (PASS) before it too was stopped;
+test_mesh_scan_heartbeat.sh, test_mesh_scan_workers.sh, test_mesh_stale.sh,
+test_mesh_wait.sh and test_mesh_workers.sh did not run.
