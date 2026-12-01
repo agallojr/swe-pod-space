@@ -1,0 +1,5 @@
+R2.S2.1 pass swe-pod 7cfb283: Tech writer cells: trivial 'none', small 'none'
+R2.S2.2 pass §4: the exactly-when rule names medium or large
+R2.S2.5 pass §10: build row names docs
+R2.S2.3 pass plan template: Docs entry is for medium or large
+R2.S2.4 fail swe-build.md: no unit says which docs the builder updates without a doc task
