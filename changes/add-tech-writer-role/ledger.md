@@ -42,4 +42,21 @@
                   Markdown; cost if wrong: none to this change
 2026-12-01T19:35Z T1 DONE, swe-pod 04d8fc9..1db4a65, agent-mesh 0b79778..ac04ff6; C1 to C12 pass
 2026-12-01T19:35Z dispatch T3 -> review (local, any), base swe-pod 04d8fc9, agent-mesh 0b79778
+2026-12-01T19:38Z T3 review: spec ok; 1 Important [swe-pod/PROCESS.md:428]
+2026-12-01T19:38Z Ruling: the fix takes both of T3's options: one done rule, "done once
+                  reported; its docs close with the whole-change review", in
+                  PROCESS.md §4, agents/swe-plan.md, templates/records/plan.md,
+                  SKILL.md and status-format.md, and agents/swe-lead.md's ready
+                  rule worded as PROCESS.md §11 words a review's after:; why:
+                  either alone removes the loop, both keep the files in one
+                  wording; cost if wrong: one more sentence in swe-lead.md
+2026-12-01T19:38Z dispatch T1 fix round 1/2 -> build (local, any), base swe-pod 1db4a65
+2026-12-01T19:40Z T1 fix round 1/2: 1 addressed, 0 open, 1db4a65..7cfb283
+2026-12-01T19:40Z dispatch T3 re-review of the fix diff -> review (local, any), base swe-pod 1db4a65
+2026-12-01T19:40Z Ruling: T2 starts with T3's re-review, not after it; why: its tests are
+                  blind and written from the spec, and its verify runs at
+                  7cfb283, the head the re-review reads; a re-review finding
+                  would mean a new head and a targeted verify rerun; cost if
+                  wrong: one verify rerun
+2026-12-01T19:40Z dispatch T2 -> test (local, any), base swe-pod 04d8fc9, agent-mesh 0b79778
 ```
