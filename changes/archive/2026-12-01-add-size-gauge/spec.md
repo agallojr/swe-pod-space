@@ -5,6 +5,7 @@
 - repos: [swe-pod]
 - supersedes: [right-size-testing/R6, right-size-testing/R10, right-size-testing/R15, build-swe-pod/R9]
 - approved: agallojr 2026-11-07T17:23Z
+- integrated: agallojr 2026-12-01T18:24Z
 
 ## Why
 

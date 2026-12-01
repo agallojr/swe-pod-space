@@ -103,4 +103,21 @@
                   disagreement unreviewed in main until a follow-up fix; the
                   space still pins swe-pod 3b22a1b and process @2, the change
                   is not archived, its tests are not promoted, no final report
+2026-12-01T18:24Z Ruling: add-size-gauge is integrated on the operator's word with no
+                  verify evidence: T5 never ran, and swe-pod main has since
+                  moved on through direct edits to process@5 at 04d8fc9; the
+                  nine kept tests last passed at 7168579 (ruling 18:41Z) and
+                  are not rerun here; why: the code merged on 2026-11-07 and
+                  the operator asked to close it out; cost if wrong: a kept
+                  test fails at 04d8fc9 and shows at the next change's verify
+2026-12-01T18:24Z Ruling: this change's I1, I2 and I3 are not kept: they pin
+                  swe-pod-process@3 and the space now pins @5, so they are
+                  known to fail; the older I1, I2 and I3 they replace move out
+                  as superseded, as the plan says; why: tests/ keeps no test
+                  known to fail; cost if wrong: no interface test of
+                  PROCESS.md, the role files and the templates until one is
+                  written version-free
+2026-12-01T18:24Z integrate: kept 9 tests to tests/add-size-gauge/; moved out 4
+                  (right-size-testing I1, I3; build-swe-pod I2, T1_TS3); spec
+                  integrated; folder to changes/archive/2026-12-01-add-size-gauge/
 ```
