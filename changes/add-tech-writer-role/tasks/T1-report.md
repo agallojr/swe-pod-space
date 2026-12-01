@@ -403,3 +403,105 @@ unit 10/11 pass
 - for the reviewer: swe-pod/templates/records/doc-brief.md `## Standards`,
   swe-pod/agents/swe-doc.md `## Tone` last bullet and Steps 3: the override
   is stated in three places and must not drift.
+
+## Fix round 1
+
+### Status
+DONE
+
+### What I did
+- Finding (T3-review, Important, swe-pod/PROCESS.md:428): the doc task's
+  done rule was stated two ways, and §4's version with swe-lead.md's ready
+  rule could keep the whole-change review from ever being dispatched.
+  Agreed; fixed as the lead ruled.
+- One done rule, worded the same in all five files:
+  "A doc task is done once it has reported; its docs close with the
+  whole-change review." It replaces the old rule (done only once the
+  whole-change review has no open Critical or Important finding on its
+  docs) in PROCESS.md §4, agents/swe-plan.md step 2.5 and the plan
+  template's doc entry, and replaces the shorter wording in SKILL.md 1.3
+  and status-format.md "Task states".
+- agents/swe-lead.md "Briefs and dispatch": the ready rule now uses the
+  words of PROCESS.md §11 "Ordering": "In a review task or the doc task,
+  `after: [T<k>]` means T<k> has reported and its commit exists; a build
+  task T<k> is done only when the review that covers it closes." It also
+  carries the done rule.
+- Added check C13 (below), red at 1db4a65 and green at the new head.
+  C1 to C12 rerun green.
+
+### Files
+swe-pod 1db4a65..7cfb283, one commit:
+
+- swe-pod/PROCESS.md: changed, §4 doc task done rule
+- swe-pod/agents/swe-plan.md: changed, step 2.5 doc task done rule
+- swe-pod/templates/records/plan.md: changed, the doc entry's done-when
+- swe-pod/skills/swe-pod/SKILL.md: changed, 1.3 done rule wording
+- swe-pod/skills/swe-pod/status-format.md: changed, "Task states" done rule
+  wording
+- swe-pod/agents/swe-lead.md: changed, the ready rule worded as §11, plus
+  the done rule
+
+agent-mesh unchanged, head ac04ff6.
+
+### Test output
+
+C13, run as `sh c13.sh <swe-pod>`:
+
+```sh
+#!/bin/sh
+# C13: the doc task's done rule has one wording in all five files, none
+# states the old circular rule, and swe-lead.md words a review task's
+# after: list as PROCESS.md §11 does. Usage: c13.sh <swe-pod checkout>
+SP=$1
+flat() { tr '\n' ' ' < "$1" | sed 's/^ *> //; s/ > / /g' | tr -s ' '; }
+DONE='A doc task is done once it has reported; its docs close with the whole-change review.'
+ORD='In a review task or the doc task, `after: [T<k>]` means T<k> has reported and its commit exists; a build task T<k> is done only when the review that covers it closes.'
+m=
+for f in PROCESS.md agents/swe-plan.md templates/records/plan.md \
+  skills/swe-pod/SKILL.md skills/swe-pod/status-format.md; do
+  flat "$SP/$f" | grep -qF -- "$DONE" || m="$m [$f: no done rule]"
+  flat "$SP/$f" | grep -qiF -- "writer's report is in" && m="$m [$f: old rule]"
+done
+for f in PROCESS.md agents/swe-lead.md; do
+  flat "$SP/$f" | grep -qF -- "$ORD" || m="$m [$f: no ordering rule]"
+done
+flat "$SP/agents/swe-lead.md" | grep -qF 'is ready once each build task in its `after` list has reported and every other task in it is done' &&
+  m="$m [agents/swe-lead.md: old ready rule]"
+if [ -z "$m" ]; then echo "C13 ok"; else echo "C13 FAIL:$m"; fi
+```
+
+- red, at swe-pod 1db4a65:
+
+```
+C13 FAIL: [PROCESS.md: no done rule] [PROCESS.md: old rule] [agents/swe-plan.md: no done rule] [agents/swe-plan.md: old rule] [templates/records/plan.md: no done rule] [skills/swe-pod/SKILL.md: no done rule] [skills/swe-pod/status-format.md: no done rule] [agents/swe-lead.md: no ordering rule] [agents/swe-lead.md: old ready rule]
+```
+
+- green, at swe-pod 7cfb283:
+
+```
+C13 ok
+```
+
+C1 to C12 at swe-pod 7cfb283 and agent-mesh ac04ff6:
+
+```
+C1 ok
+C2 ok
+C3 ok
+C4 ok
+C5 ok
+C6 ok
+C7 ok
+C8 ok
+C9 ok
+C10 ok
+C12 ok
+swe-build.md swe-doc.md swe-lead.md swe-plan.md swe-review.md swe-spec.md swe-test.md 
+C11 ok
+```
+
+Unit suites: swe-pod has none; agent-mesh is unchanged in this round, so
+it was not rerun.
+
+### Concerns
+none
