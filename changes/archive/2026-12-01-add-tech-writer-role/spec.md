@@ -5,6 +5,7 @@
 - repos: [swe-pod, agent-mesh]
 - supersedes: []
 - approved: agallojr 2026-12-01T18:35Z
+- integrated: agallojr 2026-12-01T20:10Z
 
 ## Why
 

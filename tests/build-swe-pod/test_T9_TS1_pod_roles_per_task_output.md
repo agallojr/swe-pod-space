@@ -11,6 +11,14 @@ cap_s: 60
 
 # T9.TS1 The six pod roles, named as per-task-output roles
 
+> Replacement (change `add-tech-writer-role`, T2, lead ruling
+> 2026-12-01): checks 3 and 4 read the README's pod-role list only where
+> the README has one, that is where it names two or more of the six roles.
+> Reason: agent-mesh `0b79778`, the operator's README rewrite outside this
+> change, removed that list; the README now names `swe.test` once, as an
+> example of a role. Every other check is as before. Integrate moves this
+> file into `tests/build-swe-pod/`, in place of the old one.
+
 Builder suggestions T9.TS1 and T14.TS3, on R7 and spec §14 M1. The expected
 values come from contract §2.7: "Roles `swe.spec`, `swe.plan`, `swe.lead`,
 `swe.build`, `swe.test` and `swe.review` are per-task-output roles (PROTOCOL
@@ -212,8 +220,10 @@ The runner exports the deliverables by sha and runs the check below on them. No 
 
 1. The identity template names all six roles.
 2. The operator manual names all six roles.
-3. The README names all six roles.
-4. Each of the three describes them, next to where it names them, as
+3. The README names all six roles, where it has a pod-role list (names
+   two or more of the six); a README with no list is not checked.
+4. Each of the three that names the roles describes them, next to where
+   it names them, as
    per-task-output roles (`per-task-output` or `per-task output`) that any
    number of nodes may hold, so the README and the manual agree.
 
@@ -929,6 +939,11 @@ desc = {}
 for n, (label, rel) in enumerate(FILES, 1):
     text = doc(rel)
     named = [r for r in ROLES if re.search(re.escape(r) + r"\b", text)]
+    if label == "README" and text and len(named) < 2:
+        # No pod-role list in the README (agent-mesh 0b79778 on): not read.
+        report(n, True, f"{label}: no pod-role list (names {len(named)} "
+               "of 6 roles); not checked")
+        continue
     report(n, len(named) == 6, f"{label}: " + (
         "absent" if not text else f"names {len(named)} of 6 roles"))
     bl = blocks(text)
@@ -946,6 +961,8 @@ finish()
 - A document omits a pod role, or names them without saying they are
   per-task-output roles any number of nodes may hold.
 - The README and the operator manual describe the roles differently.
+- The README has a pod-role list (two or more of the six) that omits a
+  role or does not describe them as per-task-output roles.
 
 ## At base
 

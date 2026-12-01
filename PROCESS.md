@@ -1,6 +1,6 @@
 # SWE Pod process
 
-process: swe-pod-process@5
+process: swe-pod-process@6
 
 This is the SWE Pod process, written as instructions to the agent doing the
 work. Each rule names the role it binds; where a section says "you", it means
@@ -44,7 +44,7 @@ project-level test to the Project Space.
 ```yaml
 pod: 1
 project: fvm-vqls
-process: swe-pod-process@5         # pinned PROCESS.md version
+process: swe-pod-process@6         # pinned PROCESS.md version
 repos:
   qutil: {remote: "<url>", pin: "<sha>"}
   fvm:   {remote: "<url>", pin: "<sha>"}
@@ -416,6 +416,16 @@ code it describes has written the code instead.
    `- risk: <at risk|small>: <reason>`. Build tasks run `local` for now
    (§11). A task a planning instruction governs follows it in its `runs`,
    `needs` and `after`, and in how the tasks are split and run together.
+
+   A medium or large plan has one doc task exactly when a requirement is
+   user-visible; a trivial or small plan has none, and its build task's
+   done-when covers the docs the change touches. A requirement is
+   user-visible when it changes how a user installs, configures or runs the
+   project, or what they see when they do. The doc task, `role: doc`, comes
+   after every build task, and the whole-change review comes after it. Its
+   `serves:` names the user-visible requirements, its `touches:` the user
+   docs, and it runs `local`, like a build task (§11). A doc task is done
+   once it has reported; its docs close with the whole-change review.
 6. **Test tasks:** first, except in a trivial change, the risk table, and
    for a medium or large change the expensive runs ("Risk and the tests it
    calls for", below). A small or trivial change then has one test task
@@ -446,7 +456,8 @@ code it describes has written the code instead.
    covers every build task, those marked at risk included; its `after:`
    list names them, and it comes before verify. In a large change, a wave
    whose build tasks are all marked at risk has no wave review: their own
-   reviews cover it.
+   reviews cover it. In a plan with a doc task, the whole-change review's
+   `after:` list names it too.
 8. **Integrate task:** role lead, after verify and the whole-change review;
    it lists the docs and open plans this change touches.
 9. **Test map:** one row per scenario, with these columns, in this order:
@@ -590,7 +601,9 @@ and done-when; every planned test names the risk it covers; every agent- and
 live-class run has its wall time, spend and caps, with the totals; a live or
 heavy test is listed only to reproduce a reported defect and confirm its
 fix, or with the reason no cheaper check can show the behavior; the reviews
-follow item 7 for the change's size; every planning instruction of the
+follow item 7 for the change's size; a medium or large plan has a doc task
+exactly when a requirement is user-visible, and a trivial or small plan has
+none; every planning instruction of the
 spec is in section 3, verbatim and by id, and every task it governs follows
 it; a terse or stub plan has the sections
 "The terse plan" or "The stub plan" keeps and no other. An item that does not
@@ -622,7 +635,8 @@ brief holds the plan entry verbatim, the text of the requirements and
 scenarios the task serves, copied from the spec, the interfaces it touches,
 the global constraints, the space's standards that bear on it (§12), any
 ruling that bears on it, the commit set to start from, by sha, and where the
-result goes. It is self-contained (§11).
+result goes. In a change with a doc task, a build brief says so. It is
+self-contained (§11).
 
 **Builder.** You work from your brief.
 
@@ -637,6 +651,10 @@ result goes. It is self-contained (§11).
 - White-box tests are unit tests. Anything that depends on internals, such
   as an internal routine's convergence order or a branch the public surface
   cannot reach, you test in the code repo, in the same task.
+- In a change with a doc task, write only the reference docs that sit with
+  the code (API docs, docstrings and `--help` text), and leave the
+  user-facing docs to the writer; in a change without one, update the docs
+  your change touches.
 - Commit to the change's one branch, `change/<id>`, with trailers
   `Change: <id>` and `Task: T<n>`. Stage and commit only your task's files,
   by path, since other builders may share the branch. Rebase on the branch
@@ -662,6 +680,51 @@ A report is a claim; output and diffs are evidence. Record the result as:
 ```
 T<n> <DONE|DONE_WITH_CONCERNS|BLOCKED|NEEDS_CONTEXT>[, <repo> <sha7>..<sha7>][, unit <p>/<n> pass]
 ```
+
+**Docs.** A medium or large change with a user-visible requirement has one
+doc task (§4), run by a tech writer: a fresh agent that wrote none of the
+code. Its role definition is `agents/swe-doc.md`.
+
+**Lead.** For the doc task, write its brief from
+`templates/records/doc-brief.md`, and quote under its `## Standards` every
+entry of the space's `standards.md` with `area: docs`; the writer follows
+those entries over its default tone where the two differ. Its `## Inputs`
+give the spec's path, each repo and its branch head, and the user-visible
+requirements, and no builder report or brief. Dispatch it once every build
+task has reported (§11, "Ordering"), and record its result as a build
+task's.
+
+**Writer.** You bring the user-facing docs (a user manual, installation
+instructions, the guide parts of a README) in line with the spec, on
+`change/<id>`.
+
+- Read the approved spec, the existing user docs and the code at the branch
+  head. Never read the builders' reports or briefs.
+- First find the user docs in each repo your brief names, and list each one
+  by path under `## Docs found`, or `none found in <repo>`, before you edit
+  any.
+- With no user manual, report the absence under `## Not created` and create
+  none in a medium change; in a large change, create one, with an
+  installation section and one section per user-visible requirement.
+- Edit only the docs you listed, to these tone rules (`agents/swe-doc.md`,
+  `## Tone`):
+  - Each passage says what the reader does next.
+  - One idea per sentence.
+  - An example in place of a paragraph: a command and its output, not a
+    description of them.
+  - Units on every number.
+  - The spec's reasons linked, not restated.
+  - No marketing words and no exclamation marks.
+  - Only the sections the change touches are edited.
+  - The existing voice is kept: its person, tense and heading style.
+  - A large change's manual covers more and is no wordier.
+  - A space docs standard (an entry of `standards.md` with `area: docs`)
+    wins where it differs from these rules; the brief quotes it under
+    `## Standards`.
+- Commit and push as a builder does, with trailers `Change: <id>` and
+  `Task: T<n>`. Return a report from `templates/records/report.md` whose
+  first sections are `## Docs found`, `## Edited`, `## Created` and
+  `## Not created`, then `## Status`, `## Files` and `## Concerns`.
 
 **Reviews.** The reviews go by the change's size (§4, §9). A trivial
 change has no review: verify is its check. A small change has one review,
@@ -706,7 +769,8 @@ which has no review, findings come only from verify failures. A task gets at
 most its size's cap of fix rounds: 2 for a
 trivial or small change, 3 for a medium or large one (§9).
 
-- Every round goes to the same builder, and ends with a review of the fix
+- Every round goes to the same builder, or to the writer for a finding on
+  its docs, and ends with a review of the fix
   diff only. In a trivial change, and for a fix routed from a verify
   failure in a small one, the round ends with verify run again instead.
 - Lead: record each round as
@@ -1020,16 +1084,20 @@ reports BLOCKED to the lead. Lead: record each one as
 
 **Whole-change review.** Dispatch a fresh reviewer. In a plan whose build
 tasks form one wave, as a small change's one build task does, it is the one
-review: dispatch it once those build tasks report, before verify, and it is
-their review too (§5). Otherwise dispatch it after the first green run (for
-a sharded verify, the first time its shards' records are green together,
-below). It reviews the whole change: the spec, the plan, every repo's diff,
+review: dispatch it once those build tasks report, and the doc task when
+there is one, before verify, and it is their review too (§5). Otherwise
+dispatch it after the first green run (for a sharded verify, the first
+time its shards' records are green together, below). It reviews the whole
+change: the spec, the plan, every repo's diff,
 the latest evidence when there is one, and the ledger's deferred minors and
 rulings. It checks completeness (every requirement has code and a test that
 covers it), correctness (the code does what the spec means, edge cases
 included) and coherence (the plan's decisions show in the code), and that
 each builder's test of a requirement not at risk exercises its scenario
-(§5). A trivial change has no whole-change review. It uses the review format of
+(§5). In a change with a doc task, the whole-change review also reviews the
+writer's docs, against the spec and the writer's tone rules, or the docs
+standard the doc brief quotes where the two differ. A trivial change has no
+whole-change review. It uses the review format of
 §5, under its
 own task number.
 
@@ -1115,7 +1183,8 @@ space's current pins and `tests/`.
    cost if wrong (the list is exhaustive: every `Ruling:` line in the
    ledger); then deferred minors, each fixed in the whole-change fix wave
    or parked by a ruling; every test suggestion and its outcome; open
-   questions; each repo's branch and head; then the test cost, the tests
+   questions, with each doc task's `## Not created` entries; each repo's
+   branch and head; then the test cost, the tests
    kept, and the costly regression tests not run.
    - The final report's `## Test cost` gives the plan's estimate beside the
      actual wall time in s and spend in USD of the expensive runs, with the
@@ -1155,7 +1224,8 @@ space's current pins and `tests/`.
    renames, the tests' moves first and the folder's last, and each edited or
    new file is a record, named by its path after the moves. Docs that ship
    with the code are
-   updated by a build task before the merge; project docs in the space
+   updated by a build task, and in a change with a doc task the user-facing
+   docs by the writer, before the merge; project docs in the space
    (README, decisions) are updated by you here. Give each open plan that
    depended on this change a ledger line naming what moved.
 6. **Prune** what can be regenerated, such as diff files made for review.
@@ -1167,13 +1237,13 @@ small, medium and large are one gauge, with small the default; a spike is
 outside it. Every size starts with a spec, and the size is picked when the
 spec is written (§3):
 
-| Size | When | Spec | Plan | Blind tests | Test agents | Reviews | Fix rounds | Human gates |
-|---|---|---|---|---|---|---|---|---|
-| trivial (on the operator's word) | one repo, one or two requirements, a fault cheap and seen at once: a typo, a rename, a one-line fix, a doc edit | Why, Requirements, Open calls, and planning instructions when given | stub, by the spec author | none | one, verify only | none | 2 | spec approval (also the go), merge |
-| small (default) | one intent, about 3 requirements, one repo, low risk | short | terse, with the risk table; the spec author may write it | requirements the plan marks at risk | one, which writes them and runs verify | the whole-change review, Critical and Important findings only | 2 | spec approval (also the go), merge |
-| medium | several requirements, or one repo with moderate risk | full | short, with the risk table; the spec author may write it | requirements the plan marks at risk | a test-writing task, verify, and a suggestions task when one is routed | one per wave when there is more than one wave, and the whole-change review | 3 | spec approval (also the go), merge |
-| large | several repos, an interface or data-format change, anything costly to get wrong | full | full, by a fresh planner, with the risk and expensive-runs tables | requirements the plan marks at risk | as medium | one per wave, one per build task marked at risk, and the whole-change review | 3 | spec approval, plan skim, merge |
-| spike | building something throwaway is the fastest way to learn | the question and what would answer it | none | none | none | none | none | none |
+| Size | When | Spec | Plan | Blind tests | Test agents | Tech writer | Reviews | Fix rounds | Human gates |
+|---|---|---|---|---|---|---|---|---|---|
+| trivial (on the operator's word) | one repo, one or two requirements, a fault cheap and seen at once: a typo, a rename, a one-line fix, a doc edit | Why, Requirements, Open calls, and planning instructions when given | stub, by the spec author | none | one, verify only | none | none | 2 | spec approval (also the go), merge |
+| small (default) | one intent, about 3 requirements, one repo, low risk | short | terse, with the risk table; the spec author may write it | requirements the plan marks at risk | one, which writes them and runs verify | none | the whole-change review, Critical and Important findings only | 2 | spec approval (also the go), merge |
+| medium | several requirements, or one repo with moderate risk | full | short, with the risk table; the spec author may write it | requirements the plan marks at risk | a test-writing task, verify, and a suggestions task when one is routed | one doc task when the spec changes what a user sees; reports a missing manual | one per wave when there is more than one wave, and the whole-change review | 3 | spec approval (also the go), merge |
+| large | several repos, an interface or data-format change, anything costly to get wrong | full | full, by a fresh planner, with the risk and expensive-runs tables | requirements the plan marks at risk | as medium | as medium, and creates a missing manual | one per wave, one per build task marked at risk, and the whole-change review | 3 | spec approval, plan skim, merge |
+| spike | building something throwaway is the fastest way to learn | the question and what would answer it | none | none | none | none | none | none | none |
 
 The plan is a stub, terse, short or full as §4 says; the fix rounds are the cap
 per
@@ -1201,7 +1271,8 @@ task (§5).
   not edited.
 - Every size of the gauge keeps an approved spec before any build or test
   task, and three different fresh agents: spec author, builder and test
-  agent. Every size but trivial adds a fourth, the reviewer (§10).
+  agent. Every size but trivial adds a fourth, the reviewer (§10). A
+  medium or large change with a doc task adds a fifth, the writer.
 - A spike has one build agent, no review, and never merges. Its output is a
   write-up in `notes/`. Keeping anything it produced is a new change with
   its own spec.
@@ -1218,16 +1289,18 @@ Each pod role is held by an agent, local or on the mesh, where the role is
 | **spec** | `spec.md` | writes code or tests |
 | **plan** | `plan.md` | edits the spec, code or tests |
 | **lead** | ledger, briefs, rulings, final report; in a relayed spec, the intent log and the spec's `approved:` line (§3); creates each `change/<id>` branch at the go; files every record of the change through the space's librarian | writes code, tests, or the spec beyond its `approved:` line |
-| **build** | code, unit tests (white-box included), shipped docs, on `change/<id>`; test suggestions in its report | writes project-level tests or the spec; reviews its own work; creates a branch |
+| **build** | code, unit tests (white-box included), shipped docs (in a change with a doc task, only the reference docs that sit with the code: API docs, docstrings and `--help` text), on `change/<id>`; test suggestions in its report | writes project-level tests or the spec; reviews its own work; creates a branch |
 | **test** | project-level tests, evidence | writes code or the spec; reads implementation bodies, diffs or builder reports while writing tests |
 | **review** | review records | changes what it reviews; trusts a report over the diff |
+| **doc** | user-facing docs (manual, installation, the guide parts of a README) on change/<id> | writes code, tests or the spec; reads builder reports or briefs |
 
 **Independence.** At every size of the gauge, the spec author, the builder
 and the test agent are three different fresh agents, so the test agent is
 never the one that wrote the spec or the code; the reviewer, at every size
-but trivial, is a fourth. For a large change the planner is a different
-agent from the spec author too; for a trivial, small or medium change the
-spec author may write the plan. A different agent means at
+but trivial, is a fourth; the writer, in a change with a doc task, is a
+fifth, which wrote none of the code. For a large change the planner is a
+different agent from the spec author too; for a trivial, small or medium
+change the spec author may write the plan. A different agent means at
 least a fresh context started from a brief or the operator's request, never
 another agent's session. Independence between agents comes from a fresh
 session or another node. Every role runs on Opus (§5). One node may hold
@@ -1243,14 +1316,15 @@ several roles if each task runs as its own agent.
 | build | local or remote; several at once when the plan allows |
 | test | remote, on a node of the environment class the checks need; agent-class and live-class tests are costly |
 | review | anywhere |
+| doc | local, like build (§11) |
 
 Remote build waits on the executor git exception (§11); until then, build
-runs local.
+and doc run local.
 
 **Single seat.** Without a mesh, one interactive session is, once the
 operator asks for a pod (§2a), its spec author (or the lead relaying to a
 local spec subagent, §3), planner, lead and the space's librarian, and
-dispatches fresh local subagents for build, test and review. For a large
+dispatches fresh local subagents for build, doc, test and review. For a large
 change it plans through a fresh local subagent too, since a large change's
 spec and plan must be different agents; for a trivial, small or medium
 change it may write the plan itself, as spec author. Without a mesh, file
@@ -1328,10 +1402,11 @@ goes. Machine paths never go in a brief. Each role's definition is
 
 - **Mesh executor.** If you execute a pod task from the mesh, read the role
   definition your `task.request` names before anything else, then the brief.
-- **Build tasks run local.** Dispatch build tasks with `runs: local` until
-  the mesh executor's git exception lands. A mesh executor is told not to
-  touch git, so a remote builder cannot commit to `change/<id>`. The
-  exception, deferred to the change that first puts builders on remote
+- **Build tasks run local.** Dispatch build tasks, and the doc task, with
+  `runs: local` until the mesh executor's git exception lands. A mesh
+  executor is told not to touch git, so a remote builder cannot commit to
+  `change/<id>`. The exception, deferred to the change that first puts
+  builders on remote
   nodes, will let a `swe.build` executor commit to and push only
   `change/<id>`, in the repo its brief names.
 - **Shards.** Dispatch a sharded task's shards together, one brief per
@@ -1368,8 +1443,9 @@ goes. Machine paths never go in a brief. Each role's definition is
   else, and record `refused <space path>: lane line <n>`.
 - **Ordering.** Dispatch a task once every task in its `after` list is done,
   its review included, so independent tasks run in parallel. In a review
-  task, `after: [T<k>]` means T<k> has reported and its commit exists; T<k>
-  is done only when that review closes. A wave's review lists each build
+  task or the doc task, `after: [T<k>]` means T<k> has reported and its
+  commit exists; a build task T<k> is done only when the review that covers
+  it closes. A wave's review lists each build
   task it covers, and each of them is done only when that review closes.
   On the mesh this is a workflow you drive (PROTOCOL §8.1), and its record
   lives in the bus. Mesh workflows do not yet take steps with `after` lists
