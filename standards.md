@@ -16,11 +16,11 @@
 
 ### S3 Shell scripts
 - area: code
-- applies to: the repos' shell scripts, which are POSIX `sh`
-- source: https://www.shellcheck.net/
-- status: default, unconfirmed
-Portable POSIX `sh` that runs unchanged with BSD and GNU tools, and is
-ShellCheck clean.
+- applies to: the repos' shell scripts
+- source: verbatim, from the operator's word at the survey
+- status: default, confirmed by agallojr
+Portable POSIX `sh` that runs unchanged with BSD and GNU tools. ShellCheck
+was suggested with it and is not confirmed.
 
 ### S4 Markdown docs and diagrams
 - area: docs
