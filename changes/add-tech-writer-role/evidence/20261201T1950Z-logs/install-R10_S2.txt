@@ -1,0 +1,25 @@
+R10.S2: swe-pod 7cfb283 install.sh on a node with no pod roles installed.
+Paths: <scratch> is a scratch folder outside every repo; HOME and
+CLAUDE_CONFIG_DIR were empty folders under it; PATH was the system's only.
+
+$ sh <scratch>/swe-pod/install.sh --agent-mesh <scratch>/agent-mesh
+linked 7 role definitions and the swe-pod skill into <scratch>/node/cfg
+space-librarian: agent-mesh checkout <scratch>/agent-mesh
+check: ok (7 role definitions, swe-pod, space-librarian)
+Start the lead session on Opus.
+Next: set up a Project Space (README, Project Init).
+
+$ ls -l <scratch>/node/cfg/agents
+swe-build.md -> <scratch>/swe-pod/agents/swe-build.md
+swe-doc.md -> <scratch>/swe-pod/agents/swe-doc.md
+swe-lead.md -> <scratch>/swe-pod/agents/swe-lead.md
+swe-plan.md -> <scratch>/swe-pod/agents/swe-plan.md
+swe-review.md -> <scratch>/swe-pod/agents/swe-review.md
+swe-spec.md -> <scratch>/swe-pod/agents/swe-spec.md
+swe-test.md -> <scratch>/swe-pod/agents/swe-test.md
+
+$ sh <scratch>/swe-pod/install.sh --check
+check: ok (7 role definitions, swe-pod, space-librarian)
+
+Result: pass. swe-doc.md is linked beside the other six role definitions.
+Wall time under 5 s.
