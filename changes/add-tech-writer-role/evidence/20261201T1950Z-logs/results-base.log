@@ -1,0 +1,6 @@
+20261201T194926Z test_R2_S1_medium_user_visible_gets_doc_task fail (check R2.S1.1: swe-pod 04d8fc9: size table (§9) header ['size', 'when', 'spec', 'plan', 'blind tests', 'test agents', 'reviews', 'fix rounds', 'human gates'] has no Tech writer column right after Test agents)
+20261201T194926Z test_R2_S2_small_gets_no_writer fail (check R2.S2.1: swe-pod 04d8fc9: size table (§9) has no Tech writer column right after Test agents)
+20261201T194927Z test_R2_S3_medium_internal_only_no_writer fail (check R2.S3.1: swe-pod 04d8fc9: size table (§9) has no Tech writer column right after Test agents)
+20261201T194927Z test_R4_S1_medium_no_manual_reported fail (check R4.S1.1: swe-pod 04d8fc9: agents/swe-doc.md absent)
+20261201T194927Z test_R4_S2_large_no_manual_created fail (check R4.S2.1: swe-pod 04d8fc9: agents/swe-doc.md absent)
+20261201T194927Z test_R6_S1_tone_rules_in_role_file fail (check R6.S1.1: swe-pod 04d8fc9: agents/swe-doc.md absent)
