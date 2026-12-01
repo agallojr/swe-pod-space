@@ -1,0 +1,4 @@
+T9.TS1.1 pass identity template: names 6 of 6 roles
+T9.TS1.2 pass operator manual: names 6 of 6 roles
+T9.TS1.3 pass README: no pod-role list (names 1 of 6 roles); not checked
+T9.TS1.4 pass described as per-task-output roles any number of nodes may hold: identity template True, operator manual True
