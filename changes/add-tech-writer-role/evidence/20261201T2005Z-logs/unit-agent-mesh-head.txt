@@ -1,0 +1,14 @@
+agent-mesh ac04ff6 tests/unit/run.sh, from a read-only git-archive export, cap 600 s
+PASS test_email_monitor_staging.py
+PASS test_mesh_commit.sh
+PASS test_mesh_model.sh
+PASS test_mesh_post_scope.sh
+PASS test_mesh_register.sh
+PASS test_mesh_scan_cadence.sh
+PASS test_mesh_scan_heartbeat.sh
+PASS test_mesh_scan_workers.sh
+PASS test_mesh_stale.sh
+PASS test_mesh_wait.sh
+PASS test_mesh_workers.sh
+unit 11/11 pass
+exit 0, wall time 232 s, cap not reached, stderr empty
