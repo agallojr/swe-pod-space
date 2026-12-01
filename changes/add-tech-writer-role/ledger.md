@@ -18,4 +18,28 @@
 2026-12-01T19:02Z access.sh READY on the lead's node after --apply on the operator's yes
 2026-12-01T19:02Z go by agallojr; branches change/add-tech-writer-role: swe-pod 04d8fc9, agent-mesh 0b79778
 2026-12-01T19:02Z dispatch T1 -> build (local, any), base swe-pod 04d8fc9, agent-mesh 0b79778
+2026-12-01T19:21Z Ruling: merge to main in depends order (agent-mesh, then swe-pod) as soon as
+                  verify is green and T3 has no open Critical or Important
+                  finding, on the operator's word given ahead ("we are going
+                  to merge to main, then I will execute a remote test"); at
+                  most one fix round, findings left after it parked by
+                  ruling; why: the operator's remote test on a mesh node is
+                  the end-to-end check and reads swe-pod on main; cost if
+                  wrong: a wording finding reaches main unfixed
+2026-12-01T19:33Z T1 DONE_WITH_CONCERNS, swe-pod 04d8fc9..77ecf76, agent-mesh 0b79778..5186918, unit 10/11 pass
+2026-12-01T19:33Z Ruling: T1's touches gain agent-mesh templates/agent-identity.env.template,
+                  install/check-ready.sh (POD_ROLES) and the operator manual's
+                  six-roles line that describes it, and swe-pod
+                  skills/swe-pod/status-format.md, templates/records/report.md
+                  and templates/space/standards.md; T1 resumes with the same
+                  builder; why: each lists the pod roles or the task states,
+                  which R10 and the doc task's place in the flow cover, and C10
+                  fails without the first; cost if wrong: a few more lines in
+                  the diff to review
+2026-12-01T19:33Z Ruling: agent-mesh's test_mesh_scan_workers.sh timing failure is not this
+                  change's: it fails the same from the shared checkout and
+                  passes from exports of base and head, and T1 touched only
+                  Markdown; cost if wrong: none to this change
+2026-12-01T19:35Z T1 DONE, swe-pod 04d8fc9..1db4a65, agent-mesh 0b79778..ac04ff6; C1 to C12 pass
+2026-12-01T19:35Z dispatch T3 -> review (local, any), base swe-pod 04d8fc9, agent-mesh 0b79778
 ```
