@@ -15,4 +15,7 @@
                   the branch then starts from the operator's README; cost if
                   wrong: none known
 2026-12-01T18:51Z S3 confirmed by agallojr as POSIX sh; ShellCheck not confirmed
+2026-12-01T19:02Z access.sh READY on the lead's node after --apply on the operator's yes
+2026-12-01T19:02Z go by agallojr; branches change/add-tech-writer-role: swe-pod 04d8fc9, agent-mesh 0b79778
+2026-12-01T19:02Z dispatch T1 -> build (local, any), base swe-pod 04d8fc9, agent-mesh 0b79778
 ```
