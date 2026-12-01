@@ -3,7 +3,7 @@
 - change: add-tech-writer-role; spec approved 2026-12-01T18:35Z
 - size: small
 - planner: agallojr/spec
-- base commit set: {space: the commit that files this plan, swe-pod: 04d8fc9, agent-mesh: 529f3f0}
+- base commit set: {space: the commit that files this plan, swe-pod: 04d8fc9, agent-mesh: 0b79778}
 - code branches: change/add-tech-writer-role in swe-pod, agent-mesh
 
 ## 1. Goal and approach
@@ -98,9 +98,7 @@ The tests read these files and names; they are exact.
 - steps: write each done-when check as a shell command first and run it at
   base to watch it fail; make the edits; rerun and watch each pass; commit on
   `change/add-tech-writer-role` in each repo and push it. In agent-mesh, edit
-  only the role listings: the operator has an unfiled rewrite of its
-  README in a local checkout, so keep the edit to the one line that lists
-  the pod roles
+  only the lines that list the pod roles
 - done when, each at the branch heads:
   - C1 `agents/swe-doc.md` exists with the front matter of section 2, and
     PROCESS.md §10 has the `doc` row (R1.S1)
