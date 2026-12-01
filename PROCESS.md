@@ -1,6 +1,6 @@
 # SWE Pod process
 
-process: swe-pod-process@4
+process: swe-pod-process@5
 
 This is the SWE Pod process, written as instructions to the agent doing the
 work. Each rule names the role it binds; where a section says "you", it means
@@ -44,7 +44,7 @@ project-level test to the Project Space.
 ```yaml
 pod: 1
 project: fvm-vqls
-process: swe-pod-process@4         # pinned PROCESS.md version
+process: swe-pod-process@5         # pinned PROCESS.md version
 repos:
   qutil: {remote: "<url>", pin: "<sha>"}
   fvm:   {remote: "<url>", pin: "<sha>"}
@@ -74,11 +74,9 @@ on `main`.
 - Lead: at the go, for each code repo the spec names, and only those, make
   exactly one code branch, `change/<id>`, from that repo's pin in
   `pod.yaml`, and push it to the repo's remote.
-  - Make and push it yourself only when the operator's guidance lets the
-    pod commit in its code repos, that is, lets the lead create and push
-    each `change/<id>` at the go and builders commit to it and push it (the
-    pod commit scope rule in swe-pod's `INSTALL.md`, "Rules for your
-    guidance overlay").
+  - Make and push it yourself only when the space holds the human's
+    access grant for that repo and this node's access check passed (§12,
+    "Access").
   - Otherwise give the human, for each such repo, the exact commands, with
     `<checkout>` a checkout of that repo whose `origin` is its remote in
     `pod.yaml`, and `<pin>` its full pin, and wait until they have run:
@@ -170,11 +168,52 @@ suggest no other. With no size named, the spec author suggests one (§3).
 ## 3 Spec
 
 You are the spec author, started only when the operator has asked for a pod
-(§2a), and you work with the human. Describe the work to be done and nothing
-else. A spec covers its own change only. No spec of existing
-behavior is a precondition: a project starts with its first change, and its
-first spec covers only that change. Only you edit a spec, and only the human
-approves one.
+(§2a), and you work with the human, directly or through the lead ("Who
+writes the spec", below). Describe the work to be done, and how
+the human wants it run, and nothing else. A spec covers its own change
+only. No spec of existing behavior is a precondition: a project starts with
+its first change, and its first spec covers only that change. Only you edit
+a spec, and only the human approves one.
+
+### Who writes the spec
+
+The spec author is one of these, as the human says when asking for the pod;
+with no word, it is the first.
+
+- **The human's session.** The session the human talks to writes the spec,
+  and is the lead from the go.
+- **A local subagent or a mesh agent** ("spec it in a subagent", "spec it on
+  the mesh", with an environment class if the human names one). The session
+  is the lead from the start and relays, round by round:
+  1. The lead writes `changes/<id>/intent.md` from
+     `templates/records/intent.md`, starting with the human's request, and
+     appends every exchange after it: each message of the spec author and
+     each reply of the human, verbatim, a machine named only by its
+     environment class.
+  2. Each round, the lead files the intent log and starts the spec author:
+     a subagent of type `swe-spec`, or a `task.request` to `role:swe.spec`
+     (§11) whose Context names the intent log, the space commit that holds
+     it, and the repos and pins of `pod.yaml`. It records
+     `spec round <n> -> <local|mesh> (<env class|any>)` in the ledger. A
+     local round may continue the last round's subagent; a mesh round
+     starts fresh, and the intent log carries the conversation.
+  3. A round reads the intent log, the code and the spec template, and
+     returns one message for the human, as "Draw out intent" says: a
+     playback with one question, the approaches with a recommendation, or a
+     draft to review, with the spec at its path. It never waits for a
+     reply.
+  4. The lead gives the human that message verbatim, as the spec author's,
+     with nothing of its own added, appends the reply to the intent log and
+     starts the next round. When a round fails or passes its timeout, the
+     lead tells the human and starts it again, local or mesh, on their
+     word.
+  5. The human approves to the lead, first-hand. The lead records the
+     spec's `- approved:` line from the human's own words, and
+     `spec approved by <handle>` in the ledger: the one line of a spec the
+     lead writes. A spec author never records `approved:` on a relayed
+     word. An edit approved later is recorded the same way.
+  6. Where the spec author writes the plan (§4), the lead starts one more
+     round, after approval, to write it.
 
 ### Draw out intent
 
@@ -183,6 +222,8 @@ approves one.
   answers.
 - Play the request back in your own words, with anything you found that
   bears on it: a constraint, a conflict, a cheaper path.
+- When the human says how the work is to run, play it back as the planning
+  instructions you will write ("Planning instructions", below).
 - Ask one question per message, the one whose answer most changes what gets
   built. Use plain words, not process jargon.
 - Before writing up, give the two or three real ways to do it, what each
@@ -204,10 +245,11 @@ verb-led kebab-case, such as `add-vqls-backend`.
   life: `- approved: <handle> <YYYY-MM-DDTHH:MMZ>`,
   `- integrated: <handle> <UTC>` and `- abandoned: <UTC> <reason>`.
 - Sections, in this order: Why; Scope, with In and Out; Requirements;
-  Quality; Approaches (the two or three considered, the one picked, and
-  why); Open calls (the defaults you chose, which the human checks, the
-  size you suggest among them). A trivial spec keeps only Why, in a
-  sentence or two, Requirements and Open calls.
+  Quality; Planning instructions; Approaches (the two or three considered,
+  the one picked, and why); Open calls (the defaults you chose, which the
+  human checks, the size you suggest among them). A trivial spec keeps only
+  Why, in a sentence or two, Requirements, Planning instructions when the
+  human gave any, and Open calls.
 
 A requirement and its scenarios, and a quality check, look like this (values
 illustrative):
@@ -254,6 +296,25 @@ The changed code SHALL pass the repo's linter with the repo's configuration.
   other, so verify runs them and evidence records them. Reuse a check an
   earlier spec declared by citing its qualified id. A spec with no Quality
   section asks for none.
+
+### Planning instructions
+
+The Planning instructions section holds what the human said about how the
+work is to run, such as "run the tests on <environment class>" or "run
+verify on the mesh". A spec with no such section gives none, and the plan
+chooses.
+
+- One line each, `- P<n>: <the instruction>`, in the human's words, with
+  ids local to the spec like requirement ids. A place is named by its
+  environment class, as in every record.
+- An instruction the process cannot honor, such as a build task on the mesh
+  (§11), goes under Open calls with the reason instead.
+- Approving the spec approves its planning instructions. The planner
+  carries them into the plan (§4), and the lead dispatches by them (§11).
+- The human may add, change or drop one at any time. Amend the section on
+  their word: approval reopens for that amendment only, and the word that
+  names it is its approval, as for a size line (§9). No task is held.
+  Tasks not yet dispatched follow it (§11), and work already done stands.
 
 ### Pick the size
 
@@ -323,8 +384,9 @@ code it describes has written the code instead.
 2. **Interface contract:** the public surface the project-level tests drive:
    signatures with types, CLI flags, file formats, output fields, exact
    names. Builders build to it and testers test to it.
-3. **Global constraints**, copied verbatim from the spec: units, tolerances,
-   version floors, naming rules.
+3. **Global constraints**, copied verbatim from the spec: its planning
+   instructions, each with its id (§3), then units, tolerances, version
+   floors, naming rules.
 4. **File map:** per repo, the files to create or change, one responsibility
    each, following the repo's patterns.
 5. **Tasks**, each in this form:
@@ -352,7 +414,8 @@ code it describes has written the code instead.
    values and assertions. They give a function body only for an algorithm
    the signature and tests leave open. Each build task entry has
    `- risk: <at risk|small>: <reason>`. Build tasks run `local` for now
-   (§11).
+   (§11). A task a planning instruction governs follows it in its `runs`,
+   `needs` and `after`, and in how the tasks are split and run together.
 6. **Test tasks:** first, except in a trivial change, the risk table, and
    for a medium or large change the expensive runs ("Risk and the tests it
    calls for", below). A small or trivial change then has one test task
@@ -406,8 +469,9 @@ its one build task with its done-when; 6 Test tasks, the risk table, one
 row per requirement, and the one test task, with no expensive-runs table;
 7 Review tasks, the whole-change review; 8 Integrate task; 9 Test map, a
 row for every scenario; and Self-review, filled in with no unchecked
-item. It leaves out 3 Global constraints, 4 File map, 10
-Dependency summary and Questions for the spec. The operator does not skim
+item. It leaves out 4 File map, 10 Dependency summary and Questions for
+the spec, and 3 Global constraints unless the spec has planning
+instructions, which section 3 then holds alone. The operator does not skim
 it. The `swe-pod` skill reads it by the rules every plan shares: it is
 planned once its Self-review is filled in, its tasks are its entries in
 sections 5 to 8, and its test map is section 9.
@@ -419,7 +483,9 @@ Goal and approach, in one sentence; 5 Tasks, its one build task, whose
 done-when checks every scenario; 6 Test tasks, the one test task, which
 runs verify only; 8 Integrate task; 9 Test map, a row for every scenario,
 each `T<n> done-when` or a unit test the build task writes; and
-Self-review. It has no risk table, no review task and no other section. The
+Self-review, and 3 Global constraints, holding the planning instructions
+alone, when the spec has any. It has no risk table, no review task and no
+other section. The
 operator does not skim it, and the `swe-pod` skill reads it by the rules
 every plan shares.
 
@@ -524,7 +590,9 @@ and done-when; every planned test names the risk it covers; every agent- and
 live-class run has its wall time, spend and caps, with the totals; a live or
 heavy test is listed only to reproduce a reported defect and confirm its
 fix, or with the reason no cheaper check can show the behavior; the reviews
-follow item 7 for the change's size; a terse or stub plan has the sections
+follow item 7 for the change's size; every planning instruction of the
+spec is in section 3, verbatim and by id, and every task it governs follows
+it; a terse or stub plan has the sections
 "The terse plan" or "The stub plan" keeps and no other. An item that does not
 apply is
 checked and says why, such as `: there is none`. The self-review fails on
@@ -552,8 +620,9 @@ no plan skim.
 a fresh builder (§11), and record the base commit in the dispatch line. The
 brief holds the plan entry verbatim, the text of the requirements and
 scenarios the task serves, copied from the spec, the interfaces it touches,
-the global constraints, any ruling that bears on it, the commit set to start
-from, by sha, and where the result goes. It is self-contained (§11).
+the global constraints, the space's standards that bear on it (§12), any
+ruling that bears on it, the commit set to start from, by sha, and where the
+result goes. It is self-contained (§11).
 
 **Builder.** You work from your brief.
 
@@ -674,16 +743,17 @@ constraints and the test map. Do not read implementation bodies, diffs,
 builder reports or build-task steps. Once code exists you may use its
 public surface, such as `--help` output or signatures.
 
-**Lead.** Write the test-writing brief from `templates/records/test-brief.md`.
-It carries only what this section allows: the test task's own entry, the
-spec's path, and the interface contract, global constraints and test map
-copied from the plan, with the commit sets to start from, and under its
-global constraints the plan's rows for the expensive runs the task makes. A
-terse plan has no global constraints section, so the brief's says
+**Lead.** Write the test-writing brief from
+`templates/records/test-brief.md`. It carries only what this section allows:
+the test task's own entry, the spec's path, the space's test standards
+(§12), and the interface contract, global constraints and test map copied
+from the plan, with the commit sets to start from, and under its global
+constraints the plan's rows for the expensive runs the task makes. A plan
+with no global constraints section gets a brief whose section says
 `none in the plan; the spec is the source`. Its task entry covers the
-scenarios of the requirements the plan marks at risk, and no others. It never
-holds an
-implementation body, a diff, a builder report or a build-task step.
+scenarios of the requirements the plan marks at risk, and no others. It
+never holds an implementation body, a diff, a builder report or a
+build-task step.
 
 **Test agent:**
 
@@ -1099,7 +1169,7 @@ spec is written (§3):
 
 | Size | When | Spec | Plan | Blind tests | Test agents | Reviews | Fix rounds | Human gates |
 |---|---|---|---|---|---|---|---|---|
-| trivial (on the operator's word) | one repo, one or two requirements, a fault cheap and seen at once: a typo, a rename, a one-line fix, a doc edit | Why, Requirements, Open calls | stub, by the spec author | none | one, verify only | none | 2 | spec approval (also the go), merge |
+| trivial (on the operator's word) | one repo, one or two requirements, a fault cheap and seen at once: a typo, a rename, a one-line fix, a doc edit | Why, Requirements, Open calls, and planning instructions when given | stub, by the spec author | none | one, verify only | none | 2 | spec approval (also the go), merge |
 | small (default) | one intent, about 3 requirements, one repo, low risk | short | terse, with the risk table; the spec author may write it | requirements the plan marks at risk | one, which writes them and runs verify | the whole-change review, Critical and Important findings only | 2 | spec approval (also the go), merge |
 | medium | several requirements, or one repo with moderate risk | full | short, with the risk table; the spec author may write it | requirements the plan marks at risk | a test-writing task, verify, and a suggestions task when one is routed | one per wave when there is more than one wave, and the whole-change review | 3 | spec approval (also the go), merge |
 | large | several repos, an interface or data-format change, anything costly to get wrong | full | full, by a fresh planner, with the risk and expensive-runs tables | requirements the plan marks at risk | as medium | one per wave, one per build task marked at risk, and the whole-change review | 3 | spec approval, plan skim, merge |
@@ -1147,7 +1217,7 @@ Each pod role is held by an agent, local or on the mesh, where the role is
 | **human** | approvals, merges | needs a command |
 | **spec** | `spec.md` | writes code or tests |
 | **plan** | `plan.md` | edits the spec, code or tests |
-| **lead** | ledger, briefs, rulings, final report; creates each `change/<id>` branch at the go; files every record of the change through the space's librarian | writes code, tests or the spec |
+| **lead** | ledger, briefs, rulings, final report; in a relayed spec, the intent log and the spec's `approved:` line (§3); creates each `change/<id>` branch at the go; files every record of the change through the space's librarian | writes code, tests, or the spec beyond its `approved:` line |
 | **build** | code, unit tests (white-box included), shipped docs, on `change/<id>`; test suggestions in its report | writes project-level tests or the spec; reviews its own work; creates a branch |
 | **test** | project-level tests, evidence | writes code or the spec; reads implementation bodies, diffs or builder reports while writing tests |
 | **review** | review records | changes what it reviews; trusts a report over the diff |
@@ -1167,7 +1237,8 @@ several roles if each task runs as its own agent.
 
 | Role | Usually |
 |---|---|
-| spec, lead | local, with the human |
+| spec | the human's session; or a local subagent or a mesh agent, the lead relaying (§3) |
+| lead | local, with the human |
 | plan | local, or remote for a large change |
 | build | local or remote; several at once when the plan allows |
 | test | remote, on a node of the environment class the checks need; agent-class and live-class tests are costly |
@@ -1177,18 +1248,17 @@ Remote build waits on the executor git exception (§11); until then, build
 runs local.
 
 **Single seat.** Without a mesh, one interactive session is, once the
-operator asks for a pod (§2a), its spec author,
-planner, lead and the space's librarian, and dispatches fresh local
-subagents for build, test and review. For a large change it plans through a
-fresh local subagent too, since a large change's spec and plan must be
-different agents; for a trivial, small or medium change it may write the
-plan itself, as spec author. Without a mesh, file every record through
-agent-mesh's
-`space-librarian` skill. It applies the same profile, reference and id
-checks a mesh librarian applies (§12) and makes the commit. That needs the
-Agent Mesh product's code, but no bus, core, lore or remote agent. The
-records are the same either way, so a project can move between single-seat
-and mesh use at any stage boundary.
+operator asks for a pod (§2a), its spec author (or the lead relaying to a
+local spec subagent, §3), planner, lead and the space's librarian, and
+dispatches fresh local subagents for build, test and review. For a large
+change it plans through a fresh local subagent too, since a large change's
+spec and plan must be different agents; for a trivial, small or medium
+change it may write the plan itself, as spec author. Without a mesh, file
+every record through agent-mesh's `space-librarian` skill. It applies the
+same profile, reference and id checks a mesh librarian applies (§12) and
+makes the commit. That needs the Agent Mesh product's code, but no bus,
+core, lore or remote agent. The records are the same either way, so a
+project can move between single-seat and mesh use at any stage boundary.
 
 ## 11 Dispatch
 
@@ -1209,6 +1279,10 @@ goes. Machine paths never go in a brief. Each role's definition is
   agent reads this file whole. The lead, the operator's own session, is the
   one reader of this file.
 
+- **Planning instructions.** Dispatch each task as the spec's planning
+  instructions say (§3). Where a plan entry departs from one, or the human
+  amends one after the go, follow the instruction and record a ruling
+  (§13) that names it. Tasks already dispatched are not redone.
 - **`runs: local`.** Start a fresh subagent on your own node, of type
   `swe-<role>`. Its prompt holds the brief's space-relative path and, on its
   own line, the checkout paths on this node. Before the role definitions are
@@ -1343,7 +1417,10 @@ goes. Machine paths never go in a brief. Each role's definition is
 ## 12 The Project Space
 
 The space has one branch, `main`; work in flight is kept apart by folder
-(§1). A new space starts from `templates/space/` in the swe-pod product.
+(§1). A new space starts from `templates/space/` in the swe-pod product:
+`new-space.sh` seeds it and makes its first commit, and the `swe-pod` skill
+runs that script when the operator asks for a space in words (skill
+section 6).
 
 ```
 <project>-space/
@@ -1351,6 +1428,7 @@ The space has one branch, `main`; work in flight is kept apart by folder
   pod.yaml                repos, pins, merge order, gates
   PROCESS.md              this process, pinned by version
   AGENTS.md               read order for an agent or human arriving cold
+  standards.md            the coding, test and other standards the work meets
   STATUS.md               generated, never edited (§15)
   tests/                  regression suite: the kept tests of integrated specs
   changes/<id>/
@@ -1371,12 +1449,75 @@ A test task's report goes in the test lane (§11), under `evidence/`, as
 `<YYYYMMDDTHHMMZ>-<task id>-report.md`. Every other task's report goes under
 `tasks/`, as `T<n>-report.md`.
 
+**Standards.** `standards.md` holds the standards the project's work is held
+to: code, tests, docs or any other. Lead: expect there to be some, and look.
+
+- Survey when the space is set up, and at the start of a pod in a space
+  whose `standards.md` has no `- surveyed:` line, or that has none (make it
+  from `templates/space/standards.md`). In a space already surveyed, read
+  it, and tell the human in one line of any standard you find that it lacks.
+- Look in the guidance loaded into your own session, the operator's
+  instruction files, and in each code repo named in `pod.yaml`: its own
+  instruction and contributor files, and the configuration of its linters,
+  formatters and test runners.
+- Record each as an entry `S<n>`. Cite one that lives in a code repo, by
+  `<repo>:<path>@<sha7>`, or at a URL, by reference. Copy one that lives
+  only in the operator's guidance verbatim, just the parts that bear on the
+  work, within the shareable profile.
+- When you find none for an area or a language the repos use, say so to the
+  human in one line, and suggest that language's prevailing community
+  standard, such as PEP 8 for Python. Record it as `default, unconfirmed`
+  until the human confirms or declines it. Judge the languages from the
+  repos; keep no list of them.
+- Add `- surveyed: <handle> <UTC>` and file the record through the
+  librarian. It changes later only on the human's word.
+- Briefs quote the entries that bear on their task (§5, §6). Builders and
+  test agents follow them, and the reviewer checks against them and cites
+  the entry in a finding. A runnable standard is enforced only where a
+  spec's Quality section declares its check.
+
+**Access.** The pod writes in two places: `change/<id>` branches in the
+code repos, and the space's `main`. Lead: get that access from the human
+once, and check it on each node that writes.
+
+- **What is granted.** In each code repo the grant names, the lead creates
+  `change/<id>` at a go, and builders commit to it and push it. The space's
+  librarian commits to the space's `main` and pushes it. Nothing else: no
+  other branch, no commit to or push of a code repo's `main`, no
+  force-push, and merging, or deleting a merged branch, only on the human's
+  word. A pod change also counts as the human asking for its spec, plan and
+  test files.
+- **The grant.** Ask the human once, in one line, when the space is set up
+  (the setup's yes covers it), or at the first pod in a space whose
+  `decisions/` holds no `*-pod-access.md`: "The pod will create and push
+  `change/<id>` branches in <repos> and commit its records to this space.
+  OK?" On a yes, file `decisions/<UTC>-pod-access.md` from
+  `templates/records/grant.md`. A repo added to `pod.yaml` later needs a
+  new grant.
+- **The check.** On each node that writes, run swe-pod's `access.sh` before
+  the first write: `--write-code` with each code checkout as `--repo` on
+  the lead's node, which pushes the code branches (build runs local, §11);
+  `--write-space` on the node of the space's librarian. It probes read and
+  write access to each remote, checks each checkout against the git gate's
+  allowlist where a gate is installed, and names any permission rule that
+  would stop the pod's commits. `--apply` adds missing allowlist lines;
+  run it only on the human's yes. Read your own loaded guidance too, and
+  name any rule in it that still forbids what the grant allows.
+- **Nodes that only read.** A node that only tests or reviews needs read
+  access alone. It checks it when it loads the space, with `access.sh` and
+  no write flag: `mesh-load` does so in a session, and a node's poller does
+  so for a task's `project:`, blocking the task when it fails.
+- **When a check fails,** tell the human each MISSING line with its fix.
+  Until it passes, make no commit or push on that node: give the human the
+  commands, as §1 says.
+
 **Arriving cold.** Read `AGENTS.md`, then `STATUS.md`, then the ledgers. From
 the space and the code repos alone you can tell each open change's state and
 its next task. Answer "where are we?" from those records, naming each open
 change's state and next task.
 
-**Writers.** Every commit to the space goes through its librarian.
+**Writers.** Every commit to the space after its seed commit goes through
+its librarian.
 
 - The space's librarian is its only mesh writer (memory-spaces §6.3, in
   agent-mesh's `spec/memory-spaces.md`), and one librarian may manage
