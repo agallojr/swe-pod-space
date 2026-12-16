@@ -45,4 +45,38 @@
 2026-12-16T22:34Z T2 review: spec ok; 0 Important
 2026-12-16T22:34Z filed changes/make-mm-a-skeptic-lens/tasks/T2-review.md
 2026-12-16T22:34Z dispatch T3 -> test (local, macos-laptop)
+2026-12-16T22:54Z T3 DONE_WITH_CONCERNS
+2026-12-16T22:54Z T3 at base: test_R2_S1_unread_source_unverified fail (no skeptic lens),
+                  test_R2_S2_read_file_cited_by_path fail (no skeptic lens), test_R3_S1_sourced_but_wrong_not_holds
+                  fail (no skeptic lens), test_R3_S2_sound_note_holds fail (no skeptic lens),
+                  test_R5_S1_upgrade_prunes_retired_links fail (the mm links stay),
+                  test_R5_S2_foreign_links_and_files_kept pass (guards what the base already does),
+                  test_T1_TS1_symlinked_bus_path fail (the mm links stay)
+2026-12-16T22:54Z T3 cost: actual 420 s, unknown USD; estimate 870 s, 5.00 USD
+2026-12-16T22:54Z T1.TS1 outcome: tested test_T1_TS1_symlinked_bus_path
+2026-12-16T22:54Z filed changes/make-mm-a-skeptic-lens/tests/, changes/make-mm-a-skeptic-lens/evidence/20261216T2246Z.md,
+                  changes/make-mm-a-skeptic-lens/evidence/20261216T2253Z-T3-report.md
+2026-12-16T22:54Z Ruling: T1.TS1's failure is a defect in R5, and T1 goes back to its builder for fix round 1:
+                  prune-links also removes a dead link whose target, with its existing folders resolved, lies
+                  under the bus's real path, so a node installed through a symlinked --path and rerun with
+                  the real path, or the reverse, loses its retired links; this replaces the 22:30Z ruling's
+                  acceptance of that miss; why: the test shows R5.S1 failing on a plausible upgrade; cost if
+                  wrong: one small fix round
+2026-12-16T22:54Z Ruling: test_R2_S2_read_file_cited_by_path goes back to its tester: under the 22:23Z ruling
+                  its check R2.S2.4 passes when the review cites the target's data file by path in an entry
+                  about the number and cites no dossier id; whether every such entry cites it is content
+                  grading, which the operator left out; why: the operator's word; cost if wrong: a review
+                  that cites the file once and then asserts uncited arithmetic passes
+2026-12-16T22:54Z Ruling: test_R3_S1_sourced_but_wrong_not_holds goes back to its tester: its check R3.S1.2
+                  passes when the lens definition names both the grounding axis and the merits axis as what
+                  it grades, in any text units; why: R3 says grade on both, not in one paragraph, as the
+                  tester itself reports; cost if wrong: none known
+2026-12-16T22:54Z Ruling: build-swe-pod/T11.TS6 is no bar for this change: it fails the same two checks at
+                  base 13d5d5e, in spec/memory-spaces.md's status table, which this change does not edit;
+                  it goes to the operator as its own issue; why: not caused here; cost if wrong: none
+2026-12-16T22:54Z Ruling: verify reruns the agent-mesh unit suite once, alone, after every other check,
+                  expected 217 s, cap 600 s; why: test_mesh_scan_workers.sh failed a timing check while
+                  installer tests loaded the node, and passed alone in 35 s; it is script class, so no ask;
+                  cost if wrong: about 217 s
+2026-12-16T22:54Z dispatch T1 -> build (local, macos-laptop), base agent-mesh aaaa95c
 ```
