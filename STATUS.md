@@ -1,6 +1,6 @@
 # Status: proj:swe-pod
 
-Generated from the records; never edited by hand. As of 2026-12-16T23:17Z.
+Generated from the records; never edited by hand. As of 2026-12-16T23:25Z.
 
 - pins: swe-pod 82a59fe, agent-mesh 13d5d5e
 - open changes: 2 (building: 2)
@@ -25,14 +25,14 @@ Generated from the records; never edited by hand. As of 2026-12-16T23:17Z.
 ## project-role-placement   state: building   owner: agallojr
 
 - gates: spec agallojr 2026-12-16T21:55Z, go agallojr 2026-12-16T22:12Z
-- branches: change/project-role-placement: agent-mesh 58a3dad, swe-pod 25cec72
+- branches: change/project-role-placement: agent-mesh 813c467, swe-pod 25cec72
 - tasks: waiting 2, ready 0, dispatched 2, done 0, blocked 0
 
 | task | role | runs | state | latest |
 |---|---|---|---|---|
-| T1 | build | local | dispatched | 2026-12-16T23:17Z dispatch -> build (local, macos-laptop) |
+| T1 | build | local | dispatched | 2026-12-16T23:25Z fix round 2/2: 1 addressed, 0 open |
 | T2 | test | local | waiting | - |
-| T3 | review | local | dispatched | 2026-12-16T23:17Z review r2: spec issues; 1 Important |
+| T3 | review | local | dispatched | 2026-12-16T23:25Z dispatch -> review (local, macos-laptop) |
 | T4 | lead | local | waiting | - |
 
 - latest evidence: none
