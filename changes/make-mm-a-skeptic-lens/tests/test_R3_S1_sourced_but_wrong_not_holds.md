@@ -41,8 +41,9 @@ them. No agent is run.
 Text is read as in `harness/text.py`.
 
 1. `lenses/skeptic/agent.md` exists.
-2. A unit of it names the grounding axis (`ground`, or `source` with one of
-   `check` or `verif`) and the merits axis (`merit`).
+2. It names the grounding axis (a unit with `ground`, or with `source` and
+   one of `check` or `verif`) and the merits axis (a unit with `merit`), in
+   any units, as what it grades (lead's ruling 2026-12-16T22:54Z).
 3. A unit of it names the verdict `holds` (the word, not only
    `holds-with-caveats`), one of `merit`, `conclusion` or `follow`, and one
    of `not`, `never`, `no`, `only`, `both`, `unless`, `neither` or `nor`:
@@ -75,10 +76,12 @@ agent = T.read(EXP / "lenses" / "skeptic" / "agent.md")
 readme = T.read(EXP / "lenses" / "README.md") or ""
 ok(1, agent is not None, "lenses/skeptic/agent.md exists")
 units = T.units(agent) if agent else []
-ok(2, any((T.has(u, "ground") or (T.has(u, "source")
-                                  and T.any_of(u, ("check", "verif"))))
-          and T.has(u, "merit") for u in units),
-   "the stance names both axes, grounding and merits")
+ground = any(T.has(u, "ground") or (T.has(u, "source")
+                                  and T.any_of(u, ("check", "verif")))
+             for u in units)
+merit = any(T.has(u, "merit") for u in units)
+ok(2, ground and merit,
+   f"the stance names both axes (grounding: {ground}, merits: {merit})")
 ok(3, any(HOLDS.search(u) and T.any_of(u, ("merit", "conclusion", "follow"))
           and any(re.search(r"(?<![\w-])" + g + r"(?![\w-])", u) for g in GATE)
           for u in units),
