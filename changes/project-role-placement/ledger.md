@@ -54,4 +54,16 @@
                   twice; PROCESS.md and swe-lead.md also say at most 3 heartbeat intervals old, as PROTOCOL
                   and mesh-stale.sh do; why: R8's one copy at most, and Q1; cost if wrong: none known
 2026-12-16T23:04Z dispatch T1 -> build (local, macos-laptop), base agent-mesh 8c6dd11, swe-pod f0b1a43
+2026-12-16T23:13Z T1 DONE, agent-mesh 8c6dd11..58a3dad, swe-pod f0b1a43..25cec72
+2026-12-16T23:13Z T1 fix round 1/2: 3 addressed, 0 open, 8c6dd11..58a3dad
+                  (swe-pod f0b1a43..25cec72; agent-mesh merge commit 5f1af6d brings main 68cea10 in,
+                  with no hand edit: its combined diff is empty)
+2026-12-16T23:13Z filed changes/project-role-placement/tasks/T1-fix-1-report.md
+2026-12-16T23:13Z Ruling: T1's fix commits stand although a blank line parts Change: and Task: from
+                  Co-Authored-By, so git reads only the last as a trailer; why: the lines are in every
+                  message and a grep finds them, and rewriting would need a force push; cost if wrong: a
+                  trailer parser misses them; later commits keep the three lines together
+2026-12-16T23:13Z Ruling: test_mesh_archive.sh and mesh-archive.sh join T1's touches, as the 23:04Z ruling's
+                  unit case needs them; cost if wrong: none
+2026-12-16T23:13Z dispatch T3 -> review (local, macos-laptop)
 ```
