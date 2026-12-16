@@ -14,4 +14,10 @@
                   plan's interface contract says bash 3.2 where S3 says POSIX sh; cost if wrong: a
                   rewording at review
 2026-12-16T22:12Z dispatch T1 -> build (local, macos-laptop), base agent-mesh 13d5d5e, swe-pod 82a59fe
+2026-12-16T22:23Z Ruling: T1 keeps base agent-mesh 13d5d5e although main is now 68cea10, the librarian
+                  archive pass, which edits spec/PROTOCOL.md section 9, the operator manual's skill table,
+                  agent-operating.md's librarian duty and poller-prompt.md's librarian drain; T1 edits
+                  other sections of those four files, and the change rebases onto main at integrate and
+                  verifies again; why: rebasing a running build costs more than one rebase at the end;
+                  cost if wrong: a conflict to resolve at integrate
 ```
