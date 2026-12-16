@@ -74,4 +74,8 @@
                   why: it keeps one rule for both failed paths, and --lost keeps reading the clone; cost if
                   wrong: none known; this is the last round the small cap allows
 2026-12-16T23:17Z dispatch T1 -> build (local, macos-laptop), base agent-mesh 58a3dad, swe-pod 25cec72
+2026-12-16T23:25Z T1 DONE, agent-mesh 58a3dad..813c467
+2026-12-16T23:25Z T1 fix round 2/2: 1 addressed, 0 open, 58a3dad..813c467
+2026-12-16T23:25Z filed changes/project-role-placement/tasks/T1-fix-2-report.md
+2026-12-16T23:25Z dispatch T3 -> review (local, macos-laptop)
 ```
