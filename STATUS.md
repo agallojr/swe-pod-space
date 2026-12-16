@@ -1,6 +1,6 @@
 # Status: proj:swe-pod
 
-Generated from the records; never edited by hand. As of 2026-12-16T23:13Z.
+Generated from the records; never edited by hand. As of 2026-12-16T23:17Z.
 
 - pins: swe-pod 82a59fe, agent-mesh 13d5d5e
 - open changes: 2 (building: 2)
@@ -30,11 +30,11 @@ Generated from the records; never edited by hand. As of 2026-12-16T23:13Z.
 
 | task | role | runs | state | latest |
 |---|---|---|---|---|
-| T1 | build | local | dispatched | 2026-12-16T23:13Z fix round 1/2: 3 addressed, 0 open |
+| T1 | build | local | dispatched | 2026-12-16T23:17Z dispatch -> build (local, macos-laptop) |
 | T2 | test | local | waiting | - |
-| T3 | review | local | dispatched | 2026-12-16T23:13Z dispatch -> review (local, macos-laptop) |
+| T3 | review | local | dispatched | 2026-12-16T23:17Z review r2: spec issues; 1 Important |
 | T4 | lead | local | waiting | - |
 
 - latest evidence: none
-- open findings: Critical 0, Important 3, Minor 0
+- open findings: Critical 0, Important 1, Minor 0
 - next: none ready; dispatched: T1, T3
