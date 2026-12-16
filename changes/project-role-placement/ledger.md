@@ -20,4 +20,21 @@
                   other sections of those four files, and the change rebases onto main at integrate and
                   verifies again; why: rebasing a running build costs more than one rebase at the end;
                   cost if wrong: a conflict to resolve at integrate
+2026-12-16T22:55Z T1 DONE_WITH_CONCERNS, agent-mesh 13d5d5e..8c6dd11, swe-pod 82a59fe..f0b1a43, unit 14/15 pass
+2026-12-16T22:55Z filed changes/project-role-placement/tasks/T1-report.md
+2026-12-16T22:55Z Ruling: T1's edits of PROCESS.md section 3 step 2 and swe-lead.md's Relaying the spec step 2
+                  stand, though touches lists other sections of PROCESS.md: a relayed spec round posted to
+                  role:swe.spec would wait in a queue no node watches after R6; cost if wrong: one more
+                  passage for the review
+2026-12-16T22:55Z Ruling: swe-pod spec-process.d2 and its PNG and SVG keep the old role-queue wording in this
+                  change, for a later change; why: not in touches, and a diagram is no rule text; cost if
+                  wrong: one stale diagram
+2026-12-16T22:55Z Ruling: test_mesh_scan_workers.sh's timing check fails at base too (once in three runs alone),
+                  so it is no bar here when it passes alone on a rerun; verify runs the unit suite once,
+                  alone, expected 300 s, cap 600 s, and reruns only that file on its fail; why: not this
+                  change's file; cost if wrong: a real scanner fault read as a flake
+2026-12-16T22:55Z T1.TS1 -> test: covers R3.S1 with two live nodes of one class and one task
+2026-12-16T22:55Z T1.TS2 -> test: covers R8.S1 and R8.S2 with a withdraw racing a claim
+2026-12-16T22:55Z T1.TS3 -> test: covers R1.S2 with a placement entry that is an agent id
+2026-12-16T22:55Z dispatch T3 -> review (local, macos-laptop)
 ```
