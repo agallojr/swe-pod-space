@@ -22,4 +22,24 @@
                   1740 s, 10.00 USD estimated
 2026-12-16T22:23Z ask: agallojr before T3: R1.S1 to R1.S3 lens runs again at verify; unlisted; spent 0 s,
                   0.00 USD of 1740 s, 10.00 USD estimated
+2026-12-16T22:30Z T1 DONE_WITH_CONCERNS, agent-mesh 13d5d5e..aaaa95c, unit 12/12 pass
+2026-12-16T22:30Z T1 harness error: R1.S1, R1.S2 and R1.S3, attempt 1/3, stopped at the fixture session's
+                  sign-in to the gateway
+2026-12-16T22:30Z Ruling: R1.S1 to R1.S3 are checked mechanically, on agallojr's word to make the tests
+                  mechanical, since a fixture session cannot sign in: R1.S1 by one run of the branch's
+                  lenses/skeptic/agent.md as a subagent of the signed-in test session against a short
+                  fixture note, its review checked for lens: skeptic, a verdict of the four and the five
+                  sections in order; R1.S2 and R1.S3 by a desk check that the branch's lenses/ holds
+                  exactly qc-skeptic and skeptic and that /lens names lenses by that folder with its steps
+                  unchanged; T3's verify makes these checks and T1 is not sent back for them; why: no
+                  fixture sign-in without the operator, who asked for mechanical checks; cost if wrong: the
+                  /lens wiring and its panel are shown by reading, not by a run
+2026-12-16T22:30Z Ruling: T1's unit test passes the bus's alias as the bus path, since plan step 1 asserts a
+                  removal that the step 2 rule cannot make; the rule as step 2 states it stands; why: step 2
+                  is the interface; cost if wrong: a dead link made through another alias of the bus stays,
+                  a miss that never removes a wrong link
+2026-12-16T22:30Z T1.TS1 -> test: covers R5.S1 with the bus reached through a symlinked path
+2026-12-16T22:30Z T1.TS2 outcome: declined: covered by test_install_prune_links.sh
+2026-12-16T22:30Z filed changes/make-mm-a-skeptic-lens/tasks/T1-report.md
+2026-12-16T22:30Z dispatch T2 -> review (local, any)
 ```
