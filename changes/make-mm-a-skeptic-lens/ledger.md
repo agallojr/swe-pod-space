@@ -83,4 +83,19 @@
 2026-12-16T22:57Z T1 fix round 1/2: 1 addressed, 0 open, aaaa95c..eaf0fa3
 2026-12-16T22:57Z filed changes/make-mm-a-skeptic-lens/tasks/T1-fix-1-report.md
 2026-12-16T22:57Z dispatch T3 -> test (local, macos-laptop)
+2026-12-16T23:09Z T3 DONE_WITH_CONCERNS
+2026-12-16T23:09Z T3 at base: test_R2_S2_read_file_cited_by_path fail (no skeptic lens),
+                  test_R3_S1_sourced_but_wrong_not_holds fail (no skeptic lens)
+2026-12-16T23:09Z T3 cost: actual 407 s, unknown USD; estimate 870 s, 5.00 USD
+2026-12-16T23:09Z filed changes/make-mm-a-skeptic-lens/tests/test_R2_S2_read_file_cited_by_path.md,
+                  changes/make-mm-a-skeptic-lens/tests/test_R3_S1_sourced_but_wrong_not_holds.md,
+                  changes/make-mm-a-skeptic-lens/evidence/20261216T2259Z.md,
+                  changes/make-mm-a-skeptic-lens/evidence/20261216T2307Z-T3-report.md
+2026-12-16T23:09Z Ruling: ev-20261216T2259Z's space value reads as 23a96fc, the commit that files the two
+                  corrected tests, whose sha256 match the ones its report gives; why: the tester ran them
+                  before they were filed and commits nothing; cost if wrong: none, the bytes match
+2026-12-16T23:09Z Ruling: the change merges onto agent-mesh main at 68cea10 with no new verify; why: 68cea10
+                  touches none of this change's files, pod.yaml's pin is still 13d5d5e, and a test merge is
+                  clean; cost if wrong: an interaction no test shows, caught by project-role-placement's
+                  verify, which runs on main's tip
 ```
