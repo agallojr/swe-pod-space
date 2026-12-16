@@ -79,4 +79,8 @@
                   installer tests loaded the node, and passed alone in 35 s; it is script class, so no ask;
                   cost if wrong: about 217 s
 2026-12-16T22:54Z dispatch T1 -> build (local, macos-laptop), base agent-mesh aaaa95c
+2026-12-16T22:57Z T1 DONE, agent-mesh aaaa95c..eaf0fa3
+2026-12-16T22:57Z T1 fix round 1/2: 1 addressed, 0 open, aaaa95c..eaf0fa3
+2026-12-16T22:57Z filed changes/make-mm-a-skeptic-lens/tasks/T1-fix-1-report.md
+2026-12-16T22:57Z dispatch T3 -> test (local, macos-laptop)
 ```
