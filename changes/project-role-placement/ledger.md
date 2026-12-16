@@ -78,4 +78,6 @@
 2026-12-16T23:25Z T1 fix round 2/2: 1 addressed, 0 open, 58a3dad..813c467
 2026-12-16T23:25Z filed changes/project-role-placement/tasks/T1-fix-2-report.md
 2026-12-16T23:25Z dispatch T3 -> review (local, macos-laptop)
+2026-12-16T23:30Z T3 review r3: spec ok; 0 Important
+2026-12-16T23:30Z filed changes/project-role-placement/tasks/T3-review-r3.md
 ```
