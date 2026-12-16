@@ -42,4 +42,7 @@
 2026-12-16T22:30Z T1.TS2 outcome: declined: covered by test_install_prune_links.sh
 2026-12-16T22:30Z filed changes/make-mm-a-skeptic-lens/tasks/T1-report.md
 2026-12-16T22:30Z dispatch T2 -> review (local, any)
+2026-12-16T22:34Z T2 review: spec ok; 0 Important
+2026-12-16T22:34Z filed changes/make-mm-a-skeptic-lens/tasks/T2-review.md
+2026-12-16T22:34Z dispatch T3 -> test (local, macos-laptop)
 ```
