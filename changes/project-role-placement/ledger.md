@@ -66,4 +66,12 @@
 2026-12-16T23:13Z Ruling: test_mesh_archive.sh and mesh-archive.sh join T1's touches, as the 23:04Z ruling's
                   unit case needs them; cost if wrong: none
 2026-12-16T23:13Z dispatch T3 -> review (local, macos-laptop)
+2026-12-16T23:17Z T3 review r2: spec issues; 1 Important [agent-mesh/skills/mesh-check/mesh-stale.sh:219]
+2026-12-16T23:17Z filed changes/project-role-placement/tasks/T3-review-r2.md
+2026-12-16T23:17Z Ruling: fix round 2 takes the r2 finding by its first fix: on a failed cancel post,
+                  mesh-withdraw.sh takes back mesh-post.sh's local commit and file, as its status path does,
+                  with a unit case, so a cancel that never reached origin never makes --lost skip a task;
+                  why: it keeps one rule for both failed paths, and --lost keeps reading the clone; cost if
+                  wrong: none known; this is the last round the small cap allows
+2026-12-16T23:17Z dispatch T1 -> build (local, macos-laptop), base agent-mesh 58a3dad, swe-pod 25cec72
 ```
