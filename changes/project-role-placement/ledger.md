@@ -37,4 +37,21 @@
 2026-12-16T22:55Z T1.TS2 -> test: covers R8.S1 and R8.S2 with a withdraw racing a claim
 2026-12-16T22:55Z T1.TS3 -> test: covers R1.S2 with a placement entry that is an agent id
 2026-12-16T22:55Z dispatch T3 -> review (local, macos-laptop)
+2026-12-16T23:04Z T3 review: spec issues; 3 Important [agent-mesh/skills/mesh-check/mesh-stale.sh:231,
+                  agent-mesh/skills/space-librarian/check.sh:268, agent-mesh/skills/mesh-archive/mesh-archive.sh:164]
+2026-12-16T23:04Z filed changes/project-role-placement/tasks/T3-review.md
+2026-12-16T23:04Z Ruling: contract 2.1's placement is written as a block mapping, one role per line, in
+                  PROCESS.md section 1, templates/space/pod.yaml and the swe-pod skill, so the librarian's
+                  refusal line names the entry and check.sh never echoes a private value; why: R1.S2's
+                  naming the entry, the review's second finding; cost if wrong: none known
+2026-12-16T23:04Z Ruling: T1's fix round merges agent-mesh origin/main, 68cea10, into change/project-role-placement
+                  as a merge commit, never a rebase or force push, then adds tasks/classes/*/*.md to
+                  mesh-archive.sh's sweep with a unit case; this replaces the 22:23Z ruling's rebase at
+                  integrate; why: the review's third finding needs main's file, and a test merge is clean;
+                  cost if wrong: the fix diff carries main's librarian commit, which the re-review leaves out
+2026-12-16T23:04Z Ruling: the first finding is fixed in mesh-stale.sh --lost, which skips a task that a
+                  task.cancel from its sender already names, so the lead never withdraws or resends one task
+                  twice; PROCESS.md and swe-lead.md also say at most 3 heartbeat intervals old, as PROTOCOL
+                  and mesh-stale.sh do; why: R8's one copy at most, and Q1; cost if wrong: none known
+2026-12-16T23:04Z dispatch T1 -> build (local, macos-laptop), base agent-mesh 8c6dd11, swe-pod f0b1a43
 ```
