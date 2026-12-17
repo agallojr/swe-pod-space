@@ -1,6 +1,6 @@
 # SWE Pod process
 
-process: swe-pod-process@9
+process: swe-pod-process@10
 
 This is the SWE Pod process, written as instructions to the agent doing the
 work. Each rule names the role it binds; where a section says "you", it means
@@ -44,7 +44,7 @@ project-level test to the Project Space.
 ```yaml
 pod: 1
 project: fvm-vqls
-process: swe-pod-process@9         # pinned PROCESS.md version
+process: swe-pod-process@10         # pinned PROCESS.md version
 repos:
   qutil: {remote: "<url>", pin: "<sha>"}
   fvm:   {remote: "<url>", pin: "<sha>"}
@@ -1420,6 +1420,11 @@ goes. Machine paths never go in a brief. Each role's definition is
     task's dispatch line is filed, on the operator's go as the
     authorization, titled `<id> T<n> <role>`, on Opus, with the role
     definition, the brief's path and the checkout paths in its prompt.
+  - Each change gets a CAS project of its own, `pod: <id>`, with a colour
+    no other project has, made at its first local spawn; its members open
+    in it, so their tabs show which change they serve.
+  - The lead closes a member's session once its record is checked and
+    filed, or sent back, and leaves open one the human is talking to.
   - A session's result does not flow back to the lead. The member writes
     its record at its path as its last step, after any commit is pushed;
     that record is how the lead learns it is done. The lead reads the
