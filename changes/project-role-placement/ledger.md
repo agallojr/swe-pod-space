@@ -97,4 +97,39 @@
 2026-12-17T00:40Z ask: agallojr before T2: R1.S1 lead run at base and at verify; unlisted; spent 0 s, 0.00 USD
                   of 600 s, unknown USD estimated
 2026-12-17T00:40Z dispatch T2 -> test (local, macos-laptop)
+2026-12-17T01:25Z T2 DONE_WITH_CONCERNS
+2026-12-17T01:25Z T2 at base: test_R1_S1_dispatch_by_placement fail (posts to a node inbox with no pod role),
+                  test_R1_S2_placement_names_machine fail (classes read as an inbox), test_R3_S1, test_R3_S2,
+                  test_R4_S1, test_R4_S2, test_R4_S3, test_R5_S1, test_R5_S2, test_R7_S1, test_R7_S2, test_R8_S1,
+                  test_R8_S2 fail (no class queue, mesh-pod-task.sh, --live, --lost or mesh-withdraw.sh), and
+                  the replacements test_T9_TS1, test_T9_TS2, test_T12_TS1, test_T13_TS1 fail (pod roles held
+                  as node roles; no class queue scanned)
+2026-12-17T01:25Z T2 cost: actual 1070 s, unknown USD; estimate 600 s, unknown USD
+2026-12-17T01:25Z T2 harness error: make-mm-a-skeptic-lens/R5.S1 and R5.S2, attempt 1/3, stopped at a swe-pod
+                  clone with no local main; attempt 2/3 passed
+2026-12-17T01:25Z T1.TS1 outcome: tested test_R3_S1_class_shared_by_two_nodes
+2026-12-17T01:25Z T1.TS2 outcome: tested test_R8_S1_unclaimed_past_bound
+2026-12-17T01:25Z T1.TS3 outcome: tested test_R1_S2_placement_names_machine
+2026-12-17T01:25Z filed changes/project-role-placement/tests/, changes/project-role-placement/evidence/20261217T0103Z.md,
+                  changes/project-role-placement/evidence/20261217T0122Z-T2-report.md
+2026-12-17T01:25Z Ruling: test_R3_S2_class_with_no_node goes back to its tester: check R3.S2.2 matches the two
+                  posted tasks by file path, not by id; why: two mesh-post.sh calls in one minute to two queues
+                  got one id, a gap older than this change; cost if wrong: none
+2026-12-17T01:25Z Ruling: that id gap, mesh-post.sh pre-scanning only its target queues and status/ for a free
+                  seq, is parked here as no bar: it predates this change for role queues, and no project has
+                  a placement yet; the lead fixes it on main right after integrate, scanning every queue, with
+                  a unit case; why: T1 is at its fix-round cap; cost if wrong: two tasks posted in one minute
+                  to two queues share a status file until then
+2026-12-17T01:25Z Ruling: on agallojr's word to retire the bad tests, five regression tests that fail the same
+                  way at base 13d5d5e move now from tests/ to this change's superseded-tests/:
+                  add-size-gauge/R10.S2 (reads wrapped prose as a model value) and build-swe-pod I6, T11.TS1,
+                  T11.TS3 (each exports skills/mesh-post without the mesh-commit.sh it sources) and T11.TS5;
+                  why: none is this change's, and a known-failing test stays out of tests/; cost if wrong: their
+                  checks go unrun until rewritten
+2026-12-17T01:25Z Ruling: build-swe-pod T1.TS2, T3.TS3 and T5.TS5 find the lead node by a swe.lead role that the
+                  replaced demo-bus fixture no longer lists; they move out as stale at integrate; why: integrate
+                  step 5; cost if wrong: three agent-class checks go unrun until rewritten
+2026-12-17T01:25Z Ruling: T2's unlisted skeptic lens run, 43 s, stands; it wrote the review the picked
+                  make-mm-a-skeptic-lens tests read; cost if wrong: none
+2026-12-17T01:25Z dispatch T2 -> test (local, macos-laptop)
 ```
