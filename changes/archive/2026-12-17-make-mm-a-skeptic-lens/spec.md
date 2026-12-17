@@ -5,6 +5,7 @@
 - repos: [agent-mesh]
 - supersedes: []
 - approved: agallojr 2026-12-16T21:56Z
+- integrated: agallojr 2026-12-17T00:35Z
 
 ## Why
 

@@ -80,4 +80,8 @@
 2026-12-16T23:25Z dispatch T3 -> review (local, macos-laptop)
 2026-12-16T23:30Z T3 review r3: spec ok; 0 Important
 2026-12-16T23:30Z filed changes/project-role-placement/tasks/T3-review-r3.md
+2026-12-17T00:34Z Ruling: make-mm-a-skeptic-lens is integrated: agent-mesh main and pod.yaml's pin are now
+                  2a7fd5e, and build-swe-pod/T11.TS6 left tests/; this change merges main into its
+                  agent-mesh branch before its verify, through a build task, since both edit the installer,
+                  INSTALL.md and skills/mesh-load/SKILL.md; why: integrate step 1; cost if wrong: none
 ```

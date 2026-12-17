@@ -98,4 +98,14 @@
                   touches none of this change's files, pod.yaml's pin is still 13d5d5e, and a test merge is
                   clean; cost if wrong: an interaction no test shows, caught by project-role-placement's
                   verify, which runs on main's tip
+2026-12-17T00:34Z Ruling: on agallojr's word ("things you can do you should do ... that includes pushes,
+                  merges. retire the bad tests"), the lead integrates: change/make-mm-a-skeptic-lens merges
+                  into agent-mesh main as 2a7fd5e and is deleted, and build-swe-pod/T11.TS6 moves out of
+                  tests/ into this change's superseded-tests/, stale since later memory-spaces work marked
+                  more parts implemented; why: the operator's word; cost if wrong: the status table goes
+                  unchecked until a test is rewritten for it
+2026-12-17T00:34Z T4 DONE, agent-mesh 13d5d5e..2a7fd5e
+2026-12-17T00:34Z filed the integrate: tests/make-mm-a-skeptic-lens/, pod.yaml agent-mesh 2a7fd5e,
+                  changes/archive/2026-12-17-make-mm-a-skeptic-lens/ with spec.md, report.md and
+                  superseded-tests/build-swe-pod/test_T11_TS6_memory_spaces_scope_in_docs.md
 ```

@@ -45,19 +45,16 @@ None. The whole-change review (T2) reported no finding.
   test_install_prune_links.sh
 
 ## Open questions
-- How to land the branch: merge change/make-mm-a-skeptic-lens into agent-mesh main and
-  delete it, open a pull request, or keep it: the operator.
-- build-swe-pod/T11.TS6 fails at base 13d5d5e on spec/memory-spaces.md's status table
-  (one not-yet part marked implemented, one implemented row outside sections 4 to 6):
-  the operator, as its own issue.
-- Operator steps after merge, from the spec's Open calls: remove the retired per-turn
-  hook's entry from the shared Claude Code settings, reword the guidance overlay's
-  Skills, workflows & QA section, and rerun the installer on each node: the operator.
+- None open. Answered by the operator at integrate: the branch merged into main and was
+  deleted; build-swe-pod/T11.TS6 retired as stale. The operator steps are done on this
+  node: the retired hook's entry is out of the shared settings (0-kit dff3dae), the
+  guidance overlay names the skeptic lens (core 1d58db8), and the dead mm links are pruned
+  with the skeptic lens linked. Other nodes take it when the bus pins this product.
 
 ## Branches
 | Repo | Branch | Head |
 |---|---|---|
-| agent-mesh | change/make-mm-a-skeptic-lens | eaf0fa3 |
+| agent-mesh | change/make-mm-a-skeptic-lens, merged into main as 2a7fd5e and deleted | eaf0fa3 |
 
 ## Test cost
 | Expensive runs | Estimate | Actual | Actual / estimate |
@@ -87,7 +84,9 @@ plus T1's attempt that stopped at sign-in in under 5 s.
 - not kept: check_R1_done_when: the builder's done-when checks, rerun by verify
 - not kept: test_T1_TS1_symlinked_bus_path: not in the test map; its case is also in
   agent-mesh tests/unit/test_install_prune_links.sh
-- moved out: none; the spec supersedes nothing
+- moved out: build-swe-pod/T11.TS6 (test_T11_TS6_memory_spaces_scope_in_docs): stale,
+  failing at base since later memory-spaces work marked more parts implemented; on the
+  operator's word, to superseded-tests/; the spec supersedes nothing
 
 ## Costly regression tests not run
 The 71 agent-class regression tests in tests/: none was selected, since no touched
