@@ -39,7 +39,8 @@ The lead's clone posts one task with `--to class:hpc-login` and one with
 1. The `hpc-login` post exits 0 and its message is on origin at
    `tasks/classes/hpc-login/<id>-<slug>.md`, with `to: class:hpc-login`.
 2. The `linux-server` scanner lists the `linux-server` task and not the
-   `hpc-login` one; the `macos-laptop` scanner lists neither.
+   `hpc-login` one; the `macos-laptop` scanner lists neither. Each task is
+   matched in a scanner's output by its file path on origin, not by its id.
 3. Origin has no `status/<id>.json` for the `hpc-login` task, and its
    message is still at its path.
 4. `--live hpc-login` gives exactly `LIVE hpc-login 0`, exit 1.
@@ -77,13 +78,15 @@ rc, files, fm = got["hpc-login"]
 hid = fm.get("id")
 c.ok(1, rc == 0 and len(files) == 1 and fm.get("to") == "class:hpc-login",
      f"hpc-login post: exit {rc}, files {files}, to {fm.get('to')}")
-lid = got["linux-server"][2].get("id")
+hpath = files[0] if len(files) == 1 else None
+lfiles = got["linux-server"][1]
+lpath = lfiles[0] if len(lfiles) == 1 else None
 s1, o1 = m.scan(cl["l1"], "build", L1, "linux-server")
 s2, o2 = m.scan(cl["mac"], "build", MAC, "macos-laptop")
-seen = {"l1": [t for t in (hid, lid) if t and t in o1],
-        "mac": [t for t in (hid, lid) if t and t in o2]}
-c.ok(2, bool(hid and lid) and seen == {"l1": [lid], "mac": []},
-     f"scanners list {seen} (hpc-login {hid}, linux-server {lid})")
+seen = {"l1": [p for p in (hpath, lpath) if p and p in o1],
+        "mac": [p for p in (hpath, lpath) if p and p in o2]}
+c.ok(2, bool(hpath and lpath) and seen == {"l1": [lpath], "mac": []},
+     f"scanners list {seen} (hpc-login {hpath}, linux-server {lpath})")
 still = bool(files) and m.origin_file(files[0]) != ""
 c.ok(3, bool(hid) and not m.origin_file(f"status/{hid}.json") and still,
      f"hpc-login task: status on origin "
@@ -108,3 +111,10 @@ c.done()
 Expected: fail, because at agent-mesh `13d5d5e` `mesh-post.sh` has no
 `class:` target (check 1, the first to fail), the scanner reads no class
 queue (check 2) and `mesh-stale.sh` has no `--live` mode (check 4).
+
+## Correction
+
+On the lead's ruling filed 2026-12-17T01:25Z, check 2 matches each posted
+task by its file path on origin, not by its id: two `mesh-post.sh` calls in
+one minute to two queues can give one id, a gap older than this change that
+this test does not test. No expected value moved.
