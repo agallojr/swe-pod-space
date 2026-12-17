@@ -84,4 +84,17 @@
                   2a7fd5e, and build-swe-pod/T11.TS6 left tests/; this change merges main into its
                   agent-mesh branch before its verify, through a build task, since both edit the installer,
                   INSTALL.md and skills/mesh-load/SKILL.md; why: integrate step 1; cost if wrong: none
+2026-12-17T00:40Z Ruling: the lead made the clean merge of agent-mesh main 2a7fd5e into the branch itself,
+                  4f432e1, git's own merge with an empty combined diff, on agallojr's word that what the lead
+                  can do it does; why: no hand edit to make; cost if wrong: none
+2026-12-17T00:40Z Ruling: on agallojr's word, T2 tests mechanically, as make-mm-a-skeptic-lens did: R1.S1 is one
+                  run of the lead role as a subagent of the signed-in test session on a fixture space, its
+                  dispatch lines and mesh-post command checked; the T12.TS1 and T13.TS1 replacements become
+                  script checks of the poller prompt and scripts (step 4b0 before the project load, class
+                  queue scanned, result files by rule), with no poller session; the unit suite runs once,
+                  alone, after every other check; why: a fixture session cannot sign in, and the operator
+                  asked for mechanical checks; cost if wrong: no live poller run shows R4 end to end
+2026-12-17T00:40Z ask: agallojr before T2: R1.S1 lead run at base and at verify; unlisted; spent 0 s, 0.00 USD
+                  of 600 s, unknown USD estimated
+2026-12-17T00:40Z dispatch T2 -> test (local, macos-laptop)
 ```
