@@ -132,4 +132,20 @@
 2026-12-17T01:25Z Ruling: T2's unlisted skeptic lens run, 43 s, stands; it wrote the review the picked
                   make-mm-a-skeptic-lens tests read; cost if wrong: none
 2026-12-17T01:25Z dispatch T2 -> test (local, macos-laptop)
+2026-12-17T01:55Z T2 DONE
+2026-12-17T01:55Z T2 at base: test_R3_S2_class_with_no_node fail (no class queue at base)
+2026-12-17T01:55Z T2 cost: actual 1138 s, unknown USD; estimate 600 s, unknown USD
+2026-12-17T01:55Z filed changes/project-role-placement/tests/test_R3_S2_class_with_no_node.md,
+                  changes/project-role-placement/evidence/20261217T0129Z.md,
+                  changes/project-role-placement/evidence/20261217T0149Z-T2-report.md
+2026-12-17T01:55Z Ruling: ev-20261217T0129Z's space value reads as 6b90dee, the commit that files the
+                  corrected R3.S2 test, whose sha256 matches the one its report gives; cost if wrong: none
+2026-12-17T01:55Z Ruling: on agallojr's word, the lead integrates in depends order: agent-mesh main 6a6a623
+                  and swe-pod main fdd4f78 merge change/project-role-placement; the two merged branches stay
+                  on the remotes, since the permission check declined their deletion; cost if wrong: two
+                  stale branch names until someone deletes them
+2026-12-17T01:55Z T4 DONE, agent-mesh 13d5d5e..6a6a623, swe-pod 82a59fe..fdd4f78
+2026-12-17T01:55Z filed the integrate: tests/project-role-placement/, the four build-swe-pod replacements and
+                  two fixtures, pod.yaml at swe-pod-process@9, PROCESS.md, and
+                  changes/archive/2026-12-17-project-role-placement/ with spec.md, report.md and superseded-tests/
 ```

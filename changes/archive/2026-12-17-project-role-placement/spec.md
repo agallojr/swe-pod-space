@@ -5,6 +5,7 @@
 - repos: [agent-mesh, swe-pod]
 - supersedes: [build-swe-pod/R7]
 - approved: agallojr 2026-12-16T21:55Z
+- integrated: agallojr 2026-12-17T01:55Z
 
 ## Why
 

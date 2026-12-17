@@ -1,8 +1,8 @@
 pod: 1
 project: swe-pod
-process: swe-pod-process@8
+process: swe-pod-process@9
 repos:
-  swe-pod:    {remote: "https://github.com/agallojr/swe-pod", pin: "82a59fe14d6ffc2400336be0784b0d3aa3120ad0"}
-  agent-mesh: {remote: "https://github.com/agallojr/agent-mesh", pin: "2a7fd5efb643ef7da088babec261fe4065563653"}
+  swe-pod:    {remote: "https://github.com/agallojr/swe-pod", pin: "fdd4f7855db785c4ce358c2fd3d1538ba4077eb0"}
+  agent-mesh: {remote: "https://github.com/agallojr/agent-mesh", pin: "6a6a62358560df94e81df0803a7531df579c7e2d"}
 depends: {swe-pod: [agent-mesh]}    # merge order: agent-mesh before swe-pod
 gates: {spec: human, plan: human-skim, merge: human}
