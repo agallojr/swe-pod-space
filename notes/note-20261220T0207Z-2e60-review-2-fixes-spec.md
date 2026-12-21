@@ -643,9 +643,11 @@ recommend". So:
 ## Build status
 
 Built on 2026-12-20, ad hoc, by four sessions with one file set each and a
-shared list of forms, then reconciled by the opener. Everything is in the
-working trees of swe-pod, agent-mesh, core and this space; nothing is
-committed.
+shared list of forms, then reconciled by the opener. Delivered on
+2026-12-20 to `main`: swe-pod `afc5b4d`, agent-mesh `4e2b277` and
+`ba85122`; then pin mode removed in agent-mesh `add8bf1` and swe-pod
+`5311a50`. The third review (note-20261220T0415Z-5b59) found what these
+left broken; its fixes are note-20261220T0419Z-e5f9.
 
 - R1 to R23 and H1 to H5 are in. swe-pod: `PROCESS.md`, `MESH.md`, all
   seven role files, the `swe-pod` skill, `status-format.md`, the record

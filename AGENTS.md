@@ -31,5 +31,6 @@ Standing rules:
 - Records here are shareable: no hostnames, agent ids, mesh task ids,
   home-directory paths, credential names, or citations of private records.
 - New record ids are collision-free: the category, the UTC minute and four hex
-  digits, as in `note-20261027T2148Z-3c9e`. Evidence is `ev-<UTC minute>`,
-  the minute its run starts, or the next free minute.
+  digits, as in `note-20261027T2148Z-3c9e`. Inside a change the UTC comes
+  last: `T<n>-report-<UTC>.md`, `T<n>-review-<UTC>.md`, `ev-<UTC>.md`, the
+  minute the file is written, or the next free minute.
