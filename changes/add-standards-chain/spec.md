@@ -17,19 +17,24 @@ template that a naive check would read as surveyed.
 The operator, in their words: "since i'm the only user, we can assume my
 standards can be, if we like, product standards. but the product should
 permit the chain of overrides." And on the order: "repo wins. then
-personals. then product."
+personals. then product." And on where the product's standards live:
+"product guidance is in swe-pod. agent mesh doesn't need coding standards.
+so swe-pod, personal, repo." And on existing spaces: "don't backfill spaces
+except swe-pod and agent-mesh if needed."
 
 ## Scope
 
 In: the standards definition, moved out of `docs/code.md` into its own
-`docs/standards.md` and listed beside the other docs; the precedence chain;
-an optional check an entry carries and verify runs; the lead's staleness
-check at the go; the amendment path and its Progress form; the survey
-trigger.
+`docs/standards.md` and listed beside the other docs; swe-pod's own product
+standards; the precedence chain; an optional check an entry carries and
+verify runs; the lead's staleness check at the go; the amendment path and
+its Progress form; the survey trigger; the standards of `proj:swe-pod` and
+`proj:agent-mesh` brought under the new definition.
 
-Out: moving rules from the operator's private guidance into the product's
-base guidance (a separate edit, on the operator's word); refreshing the
-standards of existing spaces (each refreshes at its next go, by R3 and R6);
+Out: removing coding rules from agent-mesh's base guidance, which binds
+ordinary sessions too (a separate edit, on the operator's word); moving
+rules out of the operator's private guidance; refreshing the standards of
+any other space (each meets R3 or R6 at its next go);
 tab members returning plan lines instead of writing the plan (its own
 change); the one-line edits the review named (one word per role, the lead
 in Independence, a spike's spec, the lead on the librarian node, the
@@ -58,8 +63,8 @@ listed with the other docs in `PROCESS.md`'s doc table and the README's, and
 ### R2 The precedence chain
 When two standards that bear on the same work disagree, the standards
 definition SHALL make the one from the higher level win, in this order: the
-code repo's own configuration, then the operator's own guidance, then the
-product's guidance, then a community default.
+code repo's own configuration, then the operator's own guidance, then
+swe-pod's product standards, then a community default.
 - risk: at risk: every build and review applies it, and a wrong order
   silently holds work to the wrong rule
 
@@ -71,13 +76,13 @@ product's guidance, then a community default.
   binds every repo with no line-length config of its own
 
 #### R2.S2 Operator beats the product
-- GIVEN operator guidance and the product's guidance that disagree on a
-  rule, and no repo config on it
+- GIVEN operator guidance and swe-pod's product standards that disagree on
+  a rule, and no repo config on it
 - WHEN the standards are applied
 - THEN the operator's rule binds
 
 #### R2.S3 A default only where nothing else speaks
-- GIVEN an area no repo config, operator guidance or product guidance covers
+- GIVEN an area no repo config, operator guidance or product standard covers
 - WHEN the survey runs
 - THEN the community default is entered as `default, unconfirmed`, and is
   overridden by any higher-level entry added later
@@ -186,6 +191,41 @@ comment that holds a real handle and a UTC.
 - WHEN the human says go
 - THEN no survey runs, and R3's staleness check runs instead
 
+### R7 swe-pod ships the product standards
+swe-pod SHALL hold the product's own standards, the lowest cited level of
+the chain, in one place a space's entry can cite by path, commit and
+section; no other product's guidance is a level of the chain.
+- risk: low
+
+#### R7.S1 Citing a product standard
+- GIVEN a survey in a space with no repo config and no operator guidance on
+  an area the product standards cover
+- WHEN the lead writes the entry
+- THEN its source names swe-pod, the file, a commit and the section
+
+#### R7.S2 Agent-mesh guidance is not a level
+- GIVEN agent-mesh's base guidance holds a coding rule
+- WHEN the survey runs
+- THEN no entry cites agent-mesh's guidance as its source
+
+### R8 The swe-pod and agent-mesh spaces meet the new definition
+At integrate, the standards of `proj:swe-pod` SHALL be surveyed again under
+the new definition, and `proj:agent-mesh` SHALL get its first survey, each
+filed through the space's librarian; no other space's standards are
+touched.
+- risk: low
+
+#### R8.S1 Both spaces surveyed
+- GIVEN the change is merged
+- WHEN `proj:swe-pod` and `proj:agent-mesh` are read
+- THEN each has a `standards.md` with a `- surveyed:` line newer than the
+  merge, its entries in the new form with levels and sources
+
+#### R8.S2 Other spaces untouched
+- GIVEN any other Project Space
+- WHEN the change integrates
+- THEN its `standards.md`, or its lack of one, is as it was
+
 ## Quality
 
 ### Q1 Clean Markdown
@@ -210,13 +250,14 @@ Three ways to catch a moved source were weighed:
 3. The product's guidance holds the shared standards, cited by path and
    sha, with the operator's guidance and repo config overriding it.
 
-The operator chose 3. The chain then has three cited levels and a default:
+The operator chose 3, with the product's standards in swe-pod, not
+agent-mesh. The chain then has three cited levels and a default:
 
 | Level | Source in an entry | Stale when |
 |---|---|---|
 | repo config | `<repo>:<path>@<sha7>` | the file differs between `<sha7>` and the default branch head |
 | operator guidance | `verbatim, from the operator's guidance, <file> "<section>" #<fp>` | the section's fingerprint now differs from `<fp>` |
-| product guidance | `<product repo>:<path>@<sha7>, section "<section>"` | the section's text differs between `<sha7>` and the default branch head |
+| product standards | `swe-pod:docs/standards.md@<sha7>, section "<section>"` | the section's text differs between `<sha7>` and the default branch head |
 | community default | `default, unconfirmed` or `default, confirmed by <handle>` | never |
 
 `<fp>` is the first 12 hex digits of the sha256 of the section's text, from
@@ -228,10 +269,15 @@ the review gives it as `S<n>` under `quality:`.
 
 ## Open calls
 
-- Size: light, as asked; one repo, six requirements.
-- Product guidance means agent-mesh's base best-practices, the file the
-  operator's guidance already layers on; swe-pod ships no standards of its
-  own.
+- Size: light, as asked; one repo, eight requirements.
+- The product standards sit in `docs/standards.md` itself, in a "Product
+  standards" section after the definition, so one file answers "what are
+  the standards and where do mine go".
+- They start as the rules a pod's work most often meets, written for
+  swe-pod: Python (PEP 8, imports grouped at the top, 88 characters, type
+  hints where they help, a project venv), POSIX shell, Markdown with units
+  and UTC. Agent-mesh's base guidance keeps its own copy, since it binds
+  ordinary sessions; trimming it is out of scope.
 - A stale or unchecked entry stops dispatch until the human answers (R3);
   the alternative is to report and go on.
 - An operator section's fingerprint covers the whole section, so an edit
@@ -241,6 +287,7 @@ the review gives it as `S<n>` under `quality:`.
   community default the human confirmed; it does not outrank a higher
   level. To override a repo config the human says so and the lead records a
   Ruling.
-- Existing spaces are not refreshed by this change; each meets R3 or R6 at
-  its next go.
+- Only `proj:swe-pod` and `proj:agent-mesh` are surveyed by this change
+  (R8), by the lead at integrate; every other space meets R3 or R6 at its
+  next go.
 - All roles run local; no placement.
