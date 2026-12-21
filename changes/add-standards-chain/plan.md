@@ -62,3 +62,4 @@
 - 2026-12-21T04:10Z Ruling: Q2 does not count a file's YAML front matter; the description lines are one-line YAML, untouched by this change, and wrapping them risks the parse; cost if wrong: a few long lines stay in front matter
 - 2026-12-21T04:10Z Ruling: going on with stale standards is recorded as a Ruling naming the entries, and a refresh as one standard S<n> changed line per entry, as T1 wrote; it keeps the Progress forms closed without a new form; cost if wrong: one more Progress form later
 - 2026-12-21T04:10Z dispatch T2 -> review (local, any); at swe-pod e966434
+- 2026-12-21T04:16Z T2 review: pass; 0 Critical, 0 Important, 0 Minor; T2-20261221T0414Z.md
