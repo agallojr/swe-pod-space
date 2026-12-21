@@ -10,9 +10,14 @@
 
 ### S3 Shell scripts
 - area: code
-- applies to: swe-pod
-- source: swe-pod:docs/standards.md@e966434, section "Shell"
-- check: for f in $(git ls-files '*.sh'); do sh -n "$f" || exit 1; done
+- applies to: swe-pod, agent-mesh
+- source: verbatim, from the operator's guidance, best-practices.user.md "Shell scripts" #c6df22b401bf
+- check: for f in $(git ls-files '*.sh'); do bash -n "$f" || exit 1; done
+Portable bash or POSIX `sh`, either is fine. A script may be bash 3.2 or
+later (macOS's `/bin/bash`) as long as it runs unchanged on macOS and Linux
+with BSD and GNU tools; POSIX `sh` is still a good default where nothing
+needs bash. This overrides a product standard that asks for POSIX `sh`
+only.
 
 ### S4 Markdown docs and diagrams
 - area: docs
@@ -38,14 +43,10 @@ layout engine.
 ## Not found
 - No linter, formatter, test-runner or contributor file in swe-pod. Its
   test is `tests/standards-test.sh`, run by hand; no runner config names it.
-- agent-mesh's scripts are portable bash 3.2 and later, as their own
-  headers say, with no config file. swe-pod's Shell standard (POSIX `sh`)
-  is not entered for agent-mesh, as it would bind those scripts wrongly;
-  no default is suggested until the human names one.
 - agent-mesh's unit suite, `tests/unit/run.sh`, is its test runner; it is
   entered in `proj:agent-mesh`'s standards, not here, since verify already
   runs each repo's unit suite.
 - S1 and S2 cited agent-mesh's base guidance, which is no level of the
-  chain; S5 and S6 replace them from swe-pod's product standards. S3's
-  earlier source, the operator's word at the survey, is now swe-pod's own
-  Shell standard.
+  chain; S5 and S6 replace them from swe-pod's product standards. S3 now
+  rests on the operator's own shell rule, which overrides swe-pod's POSIX
+  `sh` Shell standard for both repos.
