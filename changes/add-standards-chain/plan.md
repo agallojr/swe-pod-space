@@ -56,3 +56,9 @@
 ## Progress
 - 2026-12-21T03:57Z go by agallojr; branches change/add-standards-chain: swe-pod 8e24272
 - 2026-12-21T03:57Z dispatch T1 -> build (local, any); at swe-pod 8e24272
+- 2026-12-21T04:09Z T1 DONE_WITH_CONCERNS, swe-pod 8e24272..e966434, unit 22/22 pass: docs/standards.md (levels, survey, go check, checks, amendments, product standards); standards.sh surveyed, fp, stale with tests/standards-test.sh on fixtures; code.md points to it; PROCESS, README, plan, review, roles, skill and template updated; every done-when check gives its expected output
+- 2026-12-21T04:09Z T1 concern: Q2 counts the one-line YAML description in the front matter of each agents/*.md and skills/swe-pod/SKILL.md, which were already over 88 characters and stay so; wrapping them risks the front matter parse, so they were left
+- 2026-12-21T04:09Z T1 concern: the spec gives no Progress form for going on with stale standards; the lead's steps record it as a Ruling naming the entries, and a refresh as one standard S<n> changed line per entry
+- 2026-12-21T04:10Z Ruling: Q2 does not count a file's YAML front matter; the description lines are one-line YAML, untouched by this change, and wrapping them risks the parse; cost if wrong: a few long lines stay in front matter
+- 2026-12-21T04:10Z Ruling: going on with stale standards is recorded as a Ruling naming the entries, and a refresh as one standard S<n> changed line per entry, as T1 wrote; it keeps the Progress forms closed without a new form; cost if wrong: one more Progress form later
+- 2026-12-21T04:10Z dispatch T2 -> review (local, any); at swe-pod e966434
